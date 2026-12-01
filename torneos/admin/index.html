@@ -48,6 +48,21 @@ function pintar(cupos) {
   $("contenido").innerHTML = TORNEOS.map((t) => {
     const propias = filas.filter((f) => f.torneo_id === t.id);
     const equipo = t.tipo === "equipo";
+    const total = `${cupos[t.id] ?? 0}${t.cupos === null ? " anotados" : ` de ${t.cupos}`}`;
+    if (t.tipo === "jugador") {
+      const porRango = Object.entries(propias.reduce((a, f) => ((a[f.rango] = (a[f.rango] ?? 0) + 1), a), {}))
+        .map(([r, n]) => `${esc(r)}: ${n}`).join(" · ");
+      const cuerpo = propias.map((f) => `<tr>
+        <td>${esc(f.participante)}</td><td>${esc(f.nombre)}</td>
+        <td><a href="https://wa.me/${esc(f.whatsapp)}" target="_blank" rel="noopener">${esc(f.whatsapp)}</a></td>
+        <td>${esc(f.discord ?? "")}</td><td>${esc(f.rango ?? "")}</td>
+        <td>${fechaHora(f.creado_en)}</td>
+        <td><button class="quitar" type="button" data-id="${f.id}" data-nombre="${esc(f.participante)}">Quitar</button></td>
+      </tr>`).join("");
+      return `<h2>${esc(t.titulo)}: ${total}</h2>` + (propias.length
+        ? `<p class="vacio">${porRango}</p><div class="tabla"><table><thead><tr><th>Riot ID</th><th>Nombre</th><th>WhatsApp</th><th>Discord</th><th>Rango</th><th>Anotado</th><th></th></tr></thead><tbody>${cuerpo}</tbody></table></div>`
+        : `<p class="vacio">Todavía no hay inscripciones.</p>`);
+    }
     const cuerpo = propias.map((f) => `<tr>
       <td>${esc(f.participante)}</td><td>${esc(f.nombre)}</td>
       <td><a href="https://wa.me/${esc(f.whatsapp)}" target="_blank" rel="noopener">${esc(f.whatsapp)}</a></td>
@@ -56,7 +71,7 @@ function pintar(cupos) {
       <td>${fechaHora(f.creado_en)}</td>
       <td><button class="quitar" type="button" data-id="${f.id}" data-nombre="${esc(f.participante)}">Quitar</button></td>
     </tr>`).join("");
-    return `<h2>${esc(t.titulo)}: ${cupos[t.id] ?? 0} de ${t.cupos}</h2>` + (propias.length
+    return `<h2>${esc(t.titulo)}: ${total}</h2>` + (propias.length
       ? `<div class="tabla"><table><thead><tr><th>${equipo ? "Equipo" : "Usuario"}</th><th>${equipo ? "Capitán" : "Nombre"}</th><th>WhatsApp</th><th>Email</th>${equipo ? "<th>Jugadores</th>" : ""}<th>Anotado</th><th></th></tr></thead><tbody>${cuerpo}</tbody></table></div>`
       : `<p class="vacio">Todavía no hay inscripciones.</p>`);
   }).join("");
@@ -112,11 +127,12 @@ $("csv").addEventListener("click", () => {
     const s = String(v ?? "");
     return `"${(/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
   };
-  const cabecera = ["Torneo", "Usuario o equipo", "Nombre", "WhatsApp", "Email", "Jugador 1", "Jugador 2", "Jugador 3", "Jugador 4", "Jugador 5", "Anotado"];
-  const cuerpo = filas.map((f) => {
+  // Solo los torneos que están en la página; las inscripciones viejas quedan guardadas pero no se exportan.
+  const cabecera = ["Torneo", "Riot ID, usuario o equipo", "Nombre", "WhatsApp", "Discord", "Rango", "Email", "Jugador 1", "Jugador 2", "Jugador 3", "Jugador 4", "Jugador 5", "Anotado"];
+  const cuerpo = filas.filter((f) => TORNEOS.some((x) => x.id === f.torneo_id)).map((f) => {
     const t = TORNEOS.find((x) => x.id === f.torneo_id);
     const j = Array.from({ length: 5 }, (_, i) => f.jugadores[i] ?? "");
-    return [t?.titulo ?? f.torneo_id, f.participante, f.nombre, f.whatsapp, f.email, ...j, fechaHora(f.creado_en)];
+    return [t.titulo, f.participante, f.nombre, f.whatsapp, f.discord, f.rango, f.email, ...j, fechaHora(f.creado_en)];
   });
   const texto = "﻿" + [cabecera, ...cuerpo].map((c) => c.map(celda).join(";")).join("\r\n");
   const a = document.createElement("a");

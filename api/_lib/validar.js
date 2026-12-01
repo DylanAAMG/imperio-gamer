@@ -1,3 +1,5 @@
+import { RANGOS } from "../../torneos/datos.js";
+
 const limpiar = (v) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ") : "");
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RIOT_ID = /^[^#]{3,16}#[\p{L}\p{N}]{3,5}$/u;
@@ -11,11 +13,19 @@ export function validarInscripcion(t, cuerpo) {
   const participante = limpiar(cuerpo.participante);
 
   if (nombre.length < 2 || nombre.length > 80) errores.nombre = "Escribí tu nombre y apellido.";
-  if (!EMAIL.test(email) || email.length > 120) errores.email = "Escribí un email válido.";
+  if (t.tipo !== "jugador" && (!EMAIL.test(email) || email.length > 120)) errores.email = "Escribí un email válido.";
   if (whatsapp.length < 10 || whatsapp.length > 15) {
     errores.whatsapp = "Escribí tu WhatsApp con código de área, por ejemplo 11 2345 6789.";
   }
-  if (participante.length < 2 || participante.length > 40) {
+  let discord = "";
+  let rango = "";
+  if (t.tipo === "jugador") {
+    discord = limpiar(cuerpo.discord).replace(/^@/, "");
+    rango = RANGOS.find((r) => r === limpiar(cuerpo.rango)) ?? "";
+    if (!RIOT_ID.test(participante)) errores.participante = "Usá el formato Nombre#TAG, por ejemplo Dolan#LAS.";
+    if (discord.length < 2 || discord.length > 37) errores.discord = "Escribí tu usuario de Discord.";
+    if (!rango) errores.rango = "Elegí tu rango.";
+  } else if (participante.length < 2 || participante.length > 40) {
     errores.participante =
       t.tipo === "equipo" ? "Escribí el nombre del equipo." : "Escribí tu usuario del juego.";
   }
@@ -41,7 +51,7 @@ export function validarInscripcion(t, cuerpo) {
   }
 
   if (Object.keys(errores).length) return { errores };
-  return { datos: { nombre, email, whatsapp, participante, jugadores } };
+  return { datos: { nombre, email: t.tipo === "jugador" ? "" : email, whatsapp, participante, jugadores, discord, rango } };
 }
 
 // Traduce una violación de índice único a un mensaje para el formulario.
@@ -52,6 +62,7 @@ export function errorDuplicado(e, t) {
   if (texto.includes("uq_whatsapp")) {
     return { whatsapp: "Este WhatsApp ya está anotado en este torneo." };
   }
+  if (t.tipo === "jugador") return { participante: "Ese Riot ID ya está anotado." };
   return {
     participante:
       t.tipo === "equipo"

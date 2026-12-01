@@ -121,3 +121,6 @@ tr:last-child td{border-bottom:0}
 .quitar{background:none;border:1px solid var(--ceniza);color:var(--hueso);padding:6px 10px;cursor:pointer;font:600 14px var(--texto)}
 .quitar:hover{border-color:var(--rojo);color:var(--rojo)}
 .vacio{color:var(--piedra)}
+.campo select{width:100%;min-height:48px;padding:10px 12px;background:var(--negro);border:1px solid #6b5d53;border-radius:0;color:var(--hueso);font:400 17px var(--texto)}
+.campo select:focus{outline:2px solid var(--fuego);outline-offset:0;border-color:var(--fuego)}
+.campo select[aria-invalid=true]{border-color:var(--rojo)}

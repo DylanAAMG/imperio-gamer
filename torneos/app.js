@@ -1,4 +1,4 @@
-import { TORNEOS, buscarTorneo, estaAbierto } from "/torneos/datos.js";
+import { RANGOS, TORNEOS, buscarTorneo, estaAbierto } from "/torneos/datos.js";
 
 const lista = document.getElementById("torneos");
 const dialogo = document.getElementById("dialogo");
@@ -13,6 +13,7 @@ const esc = (v) =>
 function textoConteo(t, { anotados, abierto }) {
   if (!abierto) return "Inscripción cerrada";
   if (anotados === null) return "";
+  if (t.cupos === null) return anotados === 0 ? "Todavía no hay anotados" : anotados === 1 ? "Ya hay 1 anotado" : `Ya hay ${anotados} anotados`;
   const libres = t.cupos - anotados;
   if (libres <= 0) return `Cupos completos: ${t.cupos} de ${t.cupos}`;
   return `${libres === 1 ? "Queda 1 lugar" : `Quedan ${libres} lugares`} de ${t.cupos}`;
@@ -20,11 +21,11 @@ function textoConteo(t, { anotados, abierto }) {
 
 function htmlTorneo(t) {
   const e = estado[t.id];
-  const lleno = e.anotados !== null && e.anotados >= t.cupos;
+  const lleno = t.cupos !== null && e.anotados !== null && e.anotados >= t.cupos;
   const puede = e.abierto && !lleno;
   const accion = t.tipo === "equipo" ? "Anotar equipo" : "Anotarme";
   const textoBoton = !e.abierto ? "Inscripción cerrada" : lleno ? "Cupos completos" : accion;
-  const lugares = Array.from({ length: t.cupos }, (_, i) => {
+  const lugares = Array.from({ length: t.cupos ?? 0 }, (_, i) => {
     const ocupado = e.anotados !== null && i < e.anotados;
     return `<li${ocupado ? ` class="ocupado" style="--i:${i}"` : ""}></li>`;
   }).join("");
@@ -33,11 +34,11 @@ function htmlTorneo(t) {
     : `<ul class="detalles pendiente"><li>Horario, reglas y premios: se publican pronto.</li></ul>`;
 
   return `<article class="torneo" id="${t.id}">
-    <div class="fecha"><b>${t.numero}</b><span>${t.dia}<br>de noviembre</span></div>
+    <div class="fecha"><b>${t.numero}</b><span>${t.dia}<br>de ${t.mes}</span></div>
     <div class="cuerpo">
       <div><h2>${esc(t.titulo)}</h2><p class="formato">${esc(t.formato)}</p></div>
-      <ul class="cupos" style="--n:${t.cupos}" aria-hidden="true">${lugares}</ul>
-      <p class="conteo${e.abierto && e.anotados !== null && t.cupos - e.anotados <= 3 ? " aviso" : ""}">${textoConteo(t, e)}</p>
+      ${t.cupos === null ? "" : `<ul class="cupos" style="--n:${t.cupos}" aria-hidden="true">${lugares}</ul>`}
+      <p class="conteo${t.cupos !== null && e.abierto && e.anotados !== null && t.cupos - e.anotados <= 3 ? " aviso" : ""}">${textoConteo(t, e)}</p>
       ${detalles}
       <button class="boton" type="button" data-torneo="${t.id}"${puede ? "" : " disabled"}>${textoBoton}</button>
     </div>
@@ -70,6 +71,32 @@ function campo(nombre, etiqueta, { tipo = "text", ayuda = "", auto = "", extra =
   </div>`;
 }
 
+function selectRango() {
+  return `<div class="campo">
+    <label for="c-rango">Rango actual</label>
+    <select id="c-rango" name="rango" required>
+      <option value="">Elegí tu rango</option>
+      ${RANGOS.map((r) => `<option>${r}</option>`).join("")}
+    </select>
+    <span class="error" data-error="rango" hidden></span>
+  </div>`;
+}
+
+function htmlCampos(t) {
+  if (t.tipo === "jugador") {
+    return `${campo("nombre", "Nombre y apellido", { auto: "name" })}
+    ${campo("whatsapp", "WhatsApp", { tipo: "tel", auto: "tel", ayuda: "Por acá te avisamos en qué equipo quedaste." })}
+    ${campo("discord", "Usuario de Discord", { extra: 'autocapitalize="off" spellcheck="false" placeholder="usuario"' })}
+    ${campo("participante", "Riot ID de Valorant", { ayuda: "Con tu tag, por ejemplo Dolan#LAS.", extra: 'autocapitalize="off" spellcheck="false" placeholder="Nombre#TAG"' })}
+    ${selectRango()}`;
+  }
+  const equipo = t.tipo === "equipo";
+  return `${campo("participante", equipo ? "Nombre del equipo" : "Usuario del juego", { ayuda: equipo ? "" : "Con este nombre vas a figurar en el torneo." })}
+    ${campo("nombre", equipo ? "Nombre y apellido del capitán" : "Nombre y apellido", { auto: "name" })}
+    ${campo("whatsapp", equipo ? "WhatsApp del capitán" : "WhatsApp", { tipo: "tel", auto: "tel", ayuda: "Por acá te avisamos los cruces." })}
+    ${campo("email", "Email", { tipo: "email", auto: "email" })}`;
+}
+
 function htmlFormulario(t) {
   const equipo = t.tipo === "equipo";
   const jugadores = equipo
@@ -86,15 +113,12 @@ function htmlFormulario(t) {
     <div class="hoja-cabeza">
       <div>
         <h2 id="dialogo-titulo">${esc(t.titulo)}</h2>
-        <p class="hoja-fecha">${t.dia} ${t.numero} de noviembre</p>
+        <p class="hoja-fecha">${t.dia} ${t.numero} de ${t.mes}</p>
       </div>
       <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
     </div>
     <div class="error-general" role="alert" hidden></div>
-    ${campo("participante", equipo ? "Nombre del equipo" : "Usuario del juego", { ayuda: equipo ? "" : "Con este nombre vas a figurar en el torneo." })}
-    ${campo("nombre", equipo ? "Nombre y apellido del capitán" : "Nombre y apellido", { auto: "name" })}
-    ${campo("whatsapp", equipo ? "WhatsApp del capitán" : "WhatsApp", { tipo: "tel", auto: "tel", ayuda: "Por acá te avisamos los cruces." })}
-    ${campo("email", "Email", { tipo: "email", auto: "email" })}
+    ${htmlCampos(t)}
     ${jugadores}
     <div class="trampa" aria-hidden="true"><label>Sitio web <input name="sitio" tabindex="-1" autocomplete="off"></label></div>
     <p class="aviso-datos">Usamos estos datos solo para organizar el torneo.</p>
@@ -122,8 +146,8 @@ function mostrarExito(t, puesto) {
   const nombre = t.tipo === "equipo" ? "Tu equipo quedó anotado" : "Quedaste anotado";
   dialogo.innerHTML = `<div class="hoja exito">
     <h2 id="dialogo-titulo">${nombre}</h2>
-    <p><strong>${esc(t.titulo)}</strong>, ${t.dia.toLowerCase()} ${t.numero} de noviembre.${puesto ? ` Tenés el lugar ${puesto} de ${t.cupos}.` : ""}</p>
-    <p>Te vamos a escribir por WhatsApp con los cruces.</p>
+    <p><strong>${esc(t.titulo)}</strong>, ${t.dia.toLowerCase()} ${t.numero} de ${t.mes}.${puesto && t.cupos !== null ? ` Tenés el lugar ${puesto} de ${t.cupos}.` : ""}</p>
+    <p>${t.tipo === "jugador" ? "Cuando armemos los equipos, te avisamos por WhatsApp en cuál quedaste." : "Te vamos a escribir por WhatsApp con los cruces."}</p>
     <button class="boton" type="button" data-cerrar>Listo</button>
   </div>`;
   dialogo.querySelector("[data-cerrar]").focus();

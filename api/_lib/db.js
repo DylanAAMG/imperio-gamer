@@ -38,6 +38,9 @@ const ESQUEMA = [
      jugadores jsonb NOT NULL DEFAULT '[]',
      creado_en timestamptz NOT NULL DEFAULT now()
    )`,
+  `ALTER TABLE inscripciones ADD COLUMN IF NOT EXISTS discord text`,
+  `ALTER TABLE inscripciones ADD COLUMN IF NOT EXISTS rango text`,
+  `ALTER TABLE inscripciones ALTER COLUMN email DROP NOT NULL`,
   `CREATE UNIQUE INDEX IF NOT EXISTS uq_participante ON inscripciones (torneo_id, lower(participante))`,
   `CREATE UNIQUE INDEX IF NOT EXISTS uq_email ON inscripciones (torneo_id, email)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS uq_whatsapp ON inscripciones (torneo_id, whatsapp)`,
@@ -76,17 +79,27 @@ export async function inscribir(t, d) {
        WHERE torneo_id = $1 AND anotados < $2::int
        RETURNING anotados
      )
-     INSERT INTO inscripciones (torneo_id, participante, nombre, whatsapp, email, jugadores)
-     SELECT $1, $3::text, $4::text, $5::text, $6::text, $7::jsonb FROM lugar
+     INSERT INTO inscripciones (torneo_id, participante, nombre, whatsapp, email, jugadores, discord, rango)
+     SELECT $1, $3::text, $4::text, $5::text, $6::text, $7::jsonb, $8::text, $9::text FROM lugar
      RETURNING id, (SELECT anotados FROM lugar) AS puesto`,
-    [t.id, t.cupos, d.participante, d.nombre, d.whatsapp, d.email, JSON.stringify(d.jugadores)]
+    [
+      t.id,
+      t.cupos ?? 2147483647, // sin límite
+      d.participante,
+      d.nombre,
+      d.whatsapp,
+      d.email || null,
+      JSON.stringify(d.jugadores),
+      d.discord || null,
+      d.rango || null,
+    ]
   );
   return filas[0] ? Number(filas[0].puesto) : null;
 }
 
 export async function listarInscripciones() {
   return consulta(
-    `SELECT id, torneo_id, participante, nombre, whatsapp, email, jugadores, creado_en
+    `SELECT id, torneo_id, participante, nombre, whatsapp, email, jugadores, discord, rango, creado_en
      FROM inscripciones ORDER BY torneo_id, creado_en`
   );
 }

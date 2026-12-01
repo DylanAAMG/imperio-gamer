@@ -1,72 +1,26 @@
 // Datos de los torneos. Lo usan la página y la API: se edita solo acá.
 // `detalles`: cada texto se muestra como un renglón en la página del torneo.
 // `cierre`: momento en que se cierra la inscripción (hora de Argentina).
+// `cupos: null` = sin límite de anotados.
+// tipo "jugador": cada persona se anota sola y los equipos los arma la organización.
+// Los torneos que se sacan de esta lista dejan de verse, pero sus inscripciones quedan en la base.
+
+export const RANGOS = ["Hierro", "Bronce", "Plata", "Oro", "Platino", "Diamante", "Ascendente", "Inmortal", "Radiante"];
 
 export const TORNEOS = [
   {
-    id: "fifa",
-    juego: "FIFA 26",
-    titulo: "FIFA 26",
-    tipo: "individual",
-    cupos: 16,
-    fecha: "2026-11-09",
-    dia: "Lunes",
-    numero: 9,
-    formato: "Individual, 1 contra 1",
-    cierre: "2026-11-09T19:00:00-03:00",
-    detalles: ["19 hs: empieza y termina el mismo día.", "Premio: un periférico."],
-  },
-  {
-    id: "rocket-league",
-    juego: "Rocket League",
-    titulo: "Rocket League",
-    tipo: "equipo",
-    cupos: 8,
-    jugadores: 2,
-    fecha: "2026-11-12",
-    dia: "Jueves",
-    numero: 12,
-    formato: "Por parejas, 2 contra 2",
-    cierre: "2026-11-12T20:00:00-03:00",
-    detalles: ["Jueves 12, 20 hs.", "Premio: periféricos."],
-  },
-  {
-    id: "valorant-high",
+    id: "valorant-individual",
     juego: "Valorant",
-    riotId: true,
-    titulo: "Valorant High Elo",
-    tipo: "equipo",
-    cupos: 8,
-    jugadores: 5,
-    fecha: "2026-11-16",
-    dia: "Lunes",
-    numero: 16,
-    formato: "Por equipos de 5, de Diamante a Radiante",
-    cierre: "2026-11-16T19:00:00-03:00",
-    detalles: [
-      "Lunes 16, 19 hs: primera ronda.",
-      "Lunes 23, 19 hs: semifinales y final.",
-      "Premio: combo de teclado, mouse y mousepad.",
-    ],
-  },
-  {
-    id: "valorant-low",
-    juego: "Valorant",
-    riotId: true,
-    titulo: "Valorant Low Elo",
-    tipo: "equipo",
-    cupos: 8,
-    jugadores: 5,
-    fecha: "2026-11-17",
+    titulo: "Valorant",
+    tipo: "jugador",
+    cupos: null,
+    fecha: "2026-12-08",
     dia: "Martes",
-    numero: 17,
-    formato: "Por equipos de 5, de Hierro a Platino",
-    cierre: "2026-11-17T19:00:00-03:00",
-    detalles: [
-      "Martes 17, 19 hs: primera ronda.",
-      "Martes 24, 19 hs: semifinales y final.",
-      "Premio a definir.",
-    ],
+    numero: 8,
+    mes: "diciembre",
+    formato: "Inscripción individual: los equipos los armamos nosotros",
+    cierre: "2026-12-08T20:00:00-03:00",
+    detalles: ["Martes 8 de diciembre, 20 hs.", "Te anotás solo y te asignamos un equipo de 5."],
   },
 ];
 

@@ -100,11 +100,20 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
 .tabla-pos td.nom{font-weight:600;min-width:170px}
 .tabla-pos td.pts{font:800 24px/1 var(--display);color:var(--fuego)}
 .pend{color:#8a7f77;font-weight:400;font-style:italic}
+/* Celular: tabla compacta, entran todas las columnas sin deslizar (como la de Google) */
 @media (max-width:700px){
-  .tabla-pos table{min-width:540px}
-  .tabla-pos th,.tabla-pos td{padding:11px 7px}
-  .tabla-pos td.pos,.tabla-pos th:first-child{position:sticky;left:0;z-index:1;background:#190f0a;width:40px}
-  .tabla-pos td.nom,.tabla-pos th.izq{position:sticky;left:40px;z-index:1;background:#190f0a;min-width:130px;box-shadow:8px 0 12px -8px rgba(0,0,0,.8)}
+  .tabla-pos{padding:2px}
+  .tabla-pos table{min-width:0;table-layout:fixed;font-size:13.5px}
+  .tabla-pos th,.tabla-pos td{padding:10px 2px}
+  .tabla-pos th{font-size:12px}
+  .tabla-pos th:first-child,.tabla-pos td.pos{width:28px;font-size:17px}
+  .tabla-pos th.izq,.tabla-pos td.nom{width:auto;min-width:0}
+  .tabla-pos td.nom{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px}
+  .tabla-pos th:not(:first-child):not(.izq),.tabla-pos td:not(.pos):not(.nom){width:27px}
+  .tabla-pos th:last-child{width:32px}
+  .tabla-pos td.pts{width:32px;font-size:18px}
+  .tabla-scroll{overflow-x:hidden}
+  .tabla-pos tr.copa td.pos,.tabla-pos tr.baja td.pos{box-shadow:inset 3px 0 0 currentColor}
 }
 .copa-ig{margin:6px 0 0;padding-left:1.4em;display:grid;gap:4px;color:var(--hueso)}
 
@@ -295,7 +304,7 @@ function pintarTabla() {
   $("tabla-cuerpo").innerHTML = filas.map((f, i) => {
     const zona = i < LIGA.clasificanCopa ? "copa" : i >= filas.length - LIGA.descienden ? "baja" : "";
     const dg = f.dg > 0 ? `+${f.dg}` : f.dg;
-    return `<tr class="${zona}"><td class="pos">${i + 1}</td><td class="izq nom">${nombre(f.id)}</td><td>${f.pj}</td><td>${f.pg}</td><td>${f.pe}</td><td>${f.pp}</td><td>${f.gf}</td><td>${f.gc}</td><td>${dg}</td><td class="pts">${f.pts}</td></tr>`;
+    return `<tr class="${zona}"><td class="pos">${i + 1}</td><td class="izq nom" title="${esc(f.nombre)}">${nombre(f.id)}</td><td>${f.pj}</td><td>${f.pg}</td><td>${f.pe}</td><td>${f.pp}</td><td>${f.gf}</td><td>${f.gc}</td><td>${dg}</td><td class="pts">${f.pts}</td></tr>`;
   }).join("");
 }
 

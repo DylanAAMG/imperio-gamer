@@ -38,7 +38,8 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
 
 /* Tarjetas */
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media (max-width:860px){.tres{grid-template-columns:1fr}}
+.tres.copa-ig-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+@media (max-width:860px){.tres,.tres.copa-ig-grid{grid-template-columns:1fr}}
 .tarjeta{padding:26px;display:grid;gap:10px;align-content:start}
 .tarjeta p,.tarjeta li{color:var(--piedra)}
 .tarjeta .grande{font:800 56px/1 var(--display);color:var(--fuego)}
@@ -126,8 +127,9 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
 .copa-titulo{font-weight:600;color:var(--fuego)}
 .nota{color:var(--piedra);font-size:15px}
 .calendario-copa{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
-.calendario-copa li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--linea)}
+.calendario-copa li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--linea)}
 .calendario-copa li:last-child{border-bottom:0}
+@media (max-width:640px){.calendario-copa li{flex-direction:column}}
 .calendario-copa span{color:var(--piedra)}
 .fechas button[aria-selected=true]{background:linear-gradient(180deg,var(--fuego),var(--ascua));border-color:transparent;color:#140800}
 .fecha-dias{display:grid;gap:18px;max-width:760px;margin-inline:auto}
@@ -236,7 +238,7 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
 
   <section class="bloque in" id="libertadores">
     <div class="cabeza" data-revelar><span class="pill">Título 3</span><h2>Copa Imperio Gamer</h2></div>
-    <div class="tres" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr)">
+    <div class="tres copa-ig-grid">
       <div class="panel tarjeta" data-revelar><span class="grande">8</span><h3>Participantes</h3><p>En la primera temporada la juegan los primeros 8 inscriptos:</p><ol class="copa-ig" id="copa-ig"></ol></div>
       <div class="panel tarjeta" data-revelar style="--d:1"><h3>Cómo se juega</h3>
         <ul>

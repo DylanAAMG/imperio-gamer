@@ -23,103 +23,207 @@
 @font-face{font-family:"Barlow";src:url(/torneos/fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Barlow";src:url(/torneos/fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{
-  --negro:#000;--carbon:#15110e;--ceniza:#3a302a;--piedra:#b7aea6;--hueso:#f1ebe4;--ascua:#ff7a14;--fuego:#ffb13d;
+  --negro:#050302;--carbon:#140e0a;--ceniza:#3a302a;--piedra:#bdb3aa;--hueso:#f4eee7;--ascua:#ff7a14;--fuego:#ffb13d;--brasa:#c2410c;
   --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--texto:"Barlow","Segoe UI",system-ui,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--negro);color:var(--hueso);font:400 17px/1.55 var(--texto);overflow-x:hidden}
+body{margin:0;min-height:100vh;background:var(--negro);color:var(--hueso);font:400 17px/1.55 var(--texto);overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,p{margin:0}
-:focus-visible{outline:2px solid var(--fuego);outline-offset:3px}
-.envoltura{max-width:1120px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left))}
+:focus-visible{outline:2px solid var(--fuego);outline-offset:4px}
 
-/* Portada: el logo es la imagen principal */
-.portada{position:relative;display:grid;justify-items:center;text-align:center;padding-block:clamp(28px,6vw,64px) clamp(28px,5vw,52px)}
-.portada img{position:relative;width:min(78vw,430px)}
-.portada p{position:relative;margin-top:14px;max-width:42ch;font-size:clamp(18px,2.2vw,21px);color:var(--piedra)}
+/* Fondo: resplandor de fuego desde abajo, una retícula tenue y brasas que suben */
+.fondo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fondo::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse 80% 55% at 50% 108%,rgba(255,96,10,.42),transparent 70%),
+  radial-gradient(ellipse 45% 35% at 50% 28%,rgba(255,140,40,.16),transparent 70%),
+  radial-gradient(ellipse 60% 40% at 0% 0%,rgba(120,30,5,.35),transparent 70%),
+  radial-gradient(ellipse 60% 40% at 100% 10%,rgba(120,30,5,.3),transparent 70%)}
+.fondo::after{content:"";position:absolute;inset:-2px;opacity:.12;background-image:
+  linear-gradient(rgba(255,160,80,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,160,80,.35) 1px,transparent 1px);
+  background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 100%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 100%,#000,transparent 75%)}
+#brasas{position:absolute;inset:0;width:100%;height:100%}
 
-/* Secciones: filas grandes que se leen como un menú */
-.secciones{list-style:none;margin:0 0 clamp(40px,7vw,72px);padding:0;border-top:2px solid var(--ceniza)}
-.secciones li{border-bottom:2px solid var(--ceniza)}
-.seccion{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 24px;padding:clamp(22px,4vw,36px) clamp(4px,2vw,20px);text-decoration:none;transition:background-color .2s}
-.seccion h2{font:800 clamp(52px,9vw,104px)/.9 var(--display);text-transform:uppercase;letter-spacing:-.005em}
-.seccion p{grid-column:1;color:var(--piedra);max-width:52ch}
-.estado{grid-column:2;grid-row:1/span 2;font:800 clamp(20px,2.4vw,26px)/1 var(--display);text-transform:uppercase;padding:10px 20px;background:linear-gradient(180deg,var(--fuego),var(--ascua));color:#000;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);white-space:nowrap}
-a.seccion:hover{background:linear-gradient(90deg,rgba(255,122,20,.16),transparent 75%)}
-a.seccion:hover h2{color:var(--fuego)}
-.seccion.pronto{cursor:default}
-.seccion.pronto h2{color:#8a7f77}
-.seccion.pronto .estado{background:var(--ceniza);color:var(--piedra)}
-@media (max-width:640px){
-  .seccion{grid-template-columns:1fr}
-  .estado{grid-column:1;grid-row:auto;justify-self:start}
+.envoltura{position:relative;z-index:1;max-width:1180px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left))}
+
+/* Portada */
+.portada{display:grid;justify-items:center;text-align:center;padding-block:clamp(28px,6vw,60px) clamp(26px,4vw,44px)}
+.logo{position:relative;width:min(78vw,440px)}
+.logo img{width:100%;filter:drop-shadow(0 0 40px rgba(255,110,20,.35))}
+.portada p{margin-top:12px;max-width:44ch;font-size:clamp(18px,2.2vw,21px);color:var(--piedra)}
+
+/* Secciones */
+.secciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);list-style:none;margin:0;padding:0 0 clamp(40px,6vw,64px)}
+.seccion{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:clamp(300px,34vw,380px);padding:clamp(22px,2.6vw,30px);border-radius:18px;text-decoration:none;overflow:hidden;
+  background:linear-gradient(160deg,rgba(40,26,18,.82),rgba(14,10,8,.88));border:1px solid rgba(255,150,70,.18);
+  box-shadow:0 20px 50px -25px rgba(0,0,0,.9);backdrop-filter:blur(6px);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.seccion::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fondo-seccion,none) center/cover;opacity:.32;transition:opacity .4s,transform .6s}
+.seccion::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(8,5,3,.92) 78%)}
+.seccion .etiqueta{align-self:flex-start;font:600 13.5px/1 var(--texto);letter-spacing:.04em;padding:7px 11px;border-radius:999px;background:rgba(255,122,20,.14);color:var(--fuego);border:1px solid rgba(255,150,70,.3)}
+.seccion h2{margin-top:auto;font:800 clamp(48px,6vw,78px)/.88 var(--display);text-transform:uppercase}
+.seccion p{margin-top:10px;color:var(--piedra);font-size:16px}
+.accion{margin-top:18px;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font:800 22px/1 var(--display);text-transform:uppercase;padding:12px 22px;border-radius:10px;
+  background:linear-gradient(180deg,var(--fuego),var(--ascua));color:#140800;box-shadow:0 8px 24px -8px rgba(255,122,20,.7);transition:box-shadow .3s}
+.accion svg{width:16px;height:16px;transition:transform .3s}
+a.seccion:hover,a.seccion:focus-visible{transform:translateY(-6px);border-color:rgba(255,160,70,.6);box-shadow:0 30px 70px -25px rgba(255,100,20,.55)}
+a.seccion:hover::before{opacity:.5;transform:scale(1.04)}
+a.seccion:hover .accion{box-shadow:0 10px 32px -6px rgba(255,140,40,.95)}
+a.seccion:hover .accion svg{transform:translateX(4px)}
+/* Brillo que cruza la tarjeta al pasar el mouse */
+a.seccion .brillo{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,210,150,.16) 50%,transparent 65%);transform:translateX(-120%)}
+a.seccion:hover .brillo{transform:translateX(120%);transition:transform .9s ease}
+.coaching{--fondo-seccion:url(/img/coach.jpg)}
+.torneos{--fondo-seccion:radial-gradient(circle at 70% 30%,rgba(255,122,20,.55),transparent 55%)}
+.ligas{--fondo-seccion:radial-gradient(circle at 30% 25%,rgba(255,177,61,.28),transparent 55%)}
+.pronto{cursor:default;border-style:dashed}
+.pronto h2{color:#a0948a}
+.pronto .accion{background:rgba(255,255,255,.06);color:var(--piedra);box-shadow:none;border:1px solid var(--ceniza)}
+.punto{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.7)}
+
+@media (max-width:860px){
+  .secciones{grid-template-columns:1fr}
+  .seccion{min-height:250px}
 }
 
 /* Comunidad y pie */
-.comunidad{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;padding-bottom:28px}
-.comunidad a{font-weight:600;text-underline-offset:5px}
-.comunidad a:hover{color:var(--fuego)}
-.pie{padding-block:8px 48px;color:#948980;font-size:14px;text-align:center}
+.comunidad{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding-bottom:26px}
+.comunidad a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,150,70,.22);background:rgba(20,14,10,.6);text-decoration:none;font-weight:600;transition:border-color .25s,background-color .25s}
+.comunidad a:hover{border-color:rgba(255,160,70,.6);background:rgba(255,122,20,.12)}
+.comunidad svg{width:18px;height:18px;fill:currentColor}
+.pie{padding-block:6px 44px;color:#948980;font-size:14px;text-align:center}
 .pie p{max-width:80ch;margin-inline:auto}
-@media (prefers-reduced-motion:reduce){.seccion{transition:none}}
+
+/* Entrada: el logo aparece desde el fuego y después las tarjetas, una tras otra */
+@media (prefers-reduced-motion:no-preference){
+  .logo{animation:surgir 1.1s cubic-bezier(.2,.8,.2,1) both}
+  .logo img{animation:latir 4.5s ease-in-out 1.2s infinite}
+  .portada p{animation:subir .8s .45s cubic-bezier(.2,.8,.2,1) both}
+  .secciones>li{animation:subir .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.65s + var(--i) * .12s)}
+  .comunidad,.pie{animation:subir .8s 1.1s both}
+  .punto{animation:pulso 1.8s infinite}
+  @keyframes surgir{from{opacity:0;transform:translateY(24px) scale(.92);filter:blur(8px)}}
+  @keyframes subir{from{opacity:0;transform:translateY(22px)}}
+  @keyframes latir{50%{filter:drop-shadow(0 0 60px rgba(255,120,20,.55))}}
+  @keyframes pulso{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+}
+@media (prefers-reduced-motion:reduce){.seccion,.accion,.accion svg,.seccion::before{transition:none}a.seccion:hover{transform:none}#brasas{display:none}}
 </style>
 </head>
 <body>
+<div class="fondo" aria-hidden="true"><canvas id="brasas"></canvas></div>
+
 <div class="envoltura">
   <header class="portada">
-    <img src="/torneos/img/logo.webp" width="900" height="841" alt="Imperio Gamer">
+    <div class="logo"><img src="/img/logo-portada.webp" width="900" height="841" alt="Imperio Gamer"></div>
     <p>Coaching, torneos y ligas de esports. Elegí a dónde querés entrar.</p>
   </header>
 
   <main>
     <ul class="secciones">
-      <li>
-        <a class="seccion" href="/coaching">
+      <li style="--i:0">
+        <a class="seccion coaching" href="/coaching">
+          <span class="brillo"></span>
+          <span class="etiqueta">League of Legends</span>
           <h2>Coaching</h2>
-          <p>Clases 1 a 1 de League of Legends con un jugador Grandmaster y Rank 1 LAS.</p>
-          <span class="estado">Reservar</span>
+          <p>Clases 1 a 1 con un jugador Grandmaster y Rank 1 LAS.</p>
+          <span class="accion">Entrar <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h10M8 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
         </a>
       </li>
-      <li>
-        <a class="seccion" href="/torneos">
+      <li style="--i:1">
+        <a class="seccion torneos" href="/torneos">
+          <span class="brillo"></span>
+          <span class="etiqueta" id="torneos-etiqueta">Valorant · FIFA · Rocket League</span>
           <h2>Torneos</h2>
-          <p id="torneos-texto">Torneos de Valorant, FIFA, Rocket League y más, con premios.</p>
-          <span class="estado" id="torneos-estado">Ver torneos</span>
+          <p id="torneos-texto">Competí en los torneos de la comunidad y ganá premios.</p>
+          <span class="accion"><span id="torneos-accion">Ver torneos</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h10M8 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
         </a>
       </li>
-      <li>
-        <div class="seccion pronto" aria-disabled="true">
+      <li style="--i:2">
+        <div class="seccion ligas pronto" aria-disabled="true">
+          <span class="etiqueta">Temporada</span>
           <h2>Ligas</h2>
-          <p>Competí durante toda la temporada con tu equipo.</p>
-          <span class="estado">Próximamente</span>
+          <p>Competí con tu equipo durante toda la temporada.</p>
+          <span class="accion">Próximamente</span>
         </div>
       </li>
     </ul>
   </main>
 
   <nav class="comunidad" aria-label="Redes de Imperio Gamer">
-    <a href="https://wa.me/5491122602953" target="_blank" rel="noopener">WhatsApp</a>
-    <a href="https://instagram.com/dolang.gr" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://discord.gg/DEGWV3vEn" target="_blank" rel="noopener">Discord</a>
+    <a href="https://wa.me/5491122602953" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.2.3-.1.5.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg>WhatsApp</a>
+    <a href="https://instagram.com/dolang.gr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8.2c0-1.6-.4-3-1.6-4.2S17.4 2.5 15.8 2.4C14.2 2.3 9.8 2.3 8.2 2.4 6.6 2.5 5.2 2.8 4 4S2.5 6.6 2.4 8.2c-.1 1.6-.1 6 0 7.6.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6 .1 7.6 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6 0-7.6zm-2.1 9.4a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 7.5 5.3c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/></svg>Instagram</a>
+    <a href="https://discord.gg/DEGWV3vEn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5.3A17 17 0 0 0 15.3 4l-.5 1a15.6 15.6 0 0 0-5.6 0l-.5-1a17 17 0 0 0-4.2 1.3C1.8 9.3 1.1 13.2 1.4 17a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.7-.9l.4-.3a12 12 0 0 0 11.2 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.5-.7-8.4-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg>Discord</a>
   </nav>
   <footer class="pie">
     <p>© 2026 Imperio Gamer. Imperio Gamer no está afiliado a Riot Games, Electronic Arts ni Epic Games. Los nombres de los juegos son marcas de sus respectivos dueños.</p>
   </footer>
 </div>
+
 <script type="module">
-// Si hay una inscripción abierta, la sección de torneos lo dice.
 import { TORNEOS } from "/torneos/datos.js";
+
+// Brasas que suben desde abajo. Se apagan si la persona prefiere menos movimiento.
+const lienzo = document.getElementById("brasas");
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!quieto) {
+  const ctx = lienzo.getContext("2d");
+  let w = 0, h = 0, brasas = [];
+  const nueva = (inicio) => ({
+    x: Math.random() * w,
+    y: inicio ? Math.random() * h : h + 10,
+    r: Math.random() * 2.2 + 0.6,
+    v: Math.random() * 0.6 + 0.25,
+    deriva: Math.random() * 0.6 - 0.3,
+    fase: Math.random() * Math.PI * 2,
+    vida: Math.random() * 0.5 + 0.5,
+  });
+  function medir() {
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    w = innerWidth; h = innerHeight;
+    lienzo.width = w * dpr; lienzo.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cantidad = Math.round(Math.min(90, (w * h) / 14000));
+    brasas = Array.from({ length: cantidad }, () => nueva(true));
+  }
+  function cuadro(t) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "lighter";
+    for (const b of brasas) {
+      b.y -= b.v;
+      b.x += b.deriva + Math.sin(t / 900 + b.fase) * 0.25;
+      if (b.y < -10) Object.assign(b, nueva(false));
+      const alto = Math.max(0, Math.min(1, b.y / h));
+      const brillo = b.vida * (0.25 + alto * 0.75) * (0.7 + Math.sin(t / 300 + b.fase) * 0.3);
+      const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 4);
+      g.addColorStop(0, `rgba(255,190,90,${brillo})`);
+      g.addColorStop(0.4, `rgba(255,110,20,${brillo * 0.6})`);
+      g.addColorStop(1, "rgba(255,80,0,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r * 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(cuadro);
+  }
+  medir();
+  addEventListener("resize", medir);
+  requestAnimationFrame(cuadro);
+}
+
+// Si hay una inscripción abierta, la tarjeta de torneos lo muestra.
 try {
   const r = await fetch("/api/torneos", { cache: "no-store" });
   const { torneos } = await r.json();
   const abierto = torneos.find((t) => t.abierto);
   const t = abierto && TORNEOS.find((x) => x.id === abierto.id);
   if (t) {
-    document.getElementById("torneos-texto").textContent = `Inscripción abierta: ${t.titulo}, ${t.dia.toLowerCase()} ${t.numero} de ${t.mes ?? ""}.`.replace(" de .", ".");
-    document.getElementById("torneos-estado").textContent = "Anotate";
+    document.getElementById("torneos-etiqueta").innerHTML = '<span style="display:inline-flex;align-items:center;gap:7px"><span class="punto"></span>Inscripción abierta</span>';
+    document.getElementById("torneos-texto").textContent = `${t.titulo}: ${t.dia.toLowerCase()} ${t.numero}${t.mes ? ` de ${t.mes}` : ""}. Anotate antes de que cierre.`;
+    document.getElementById("torneos-accion").textContent = "Anotarme";
   }
 } catch {
   /* Sin datos se muestra el texto general. */

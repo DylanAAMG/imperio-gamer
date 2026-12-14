@@ -188,7 +188,7 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
   </section>
 
   <section class="bloque in" id="fixture">
-    <div class="cabeza" data-revelar><span class="pill">9 fechas</span><h2>Fixture</h2><p>Una fecha de liga por semana: los 5 partidos se juegan el martes desde las 20 hs. La Copa Imperio Gamer se juega cada dos semanas los jueves (la ida de cuartos, el miércoles 30 de diciembre). La Copa arranca cuando termina la Liga, el martes 23 de febrero.</p></div>
+    <div class="cabeza" data-revelar><span class="pill">9 fechas</span><h2>Fixture</h2><p>Una fecha de liga por semana: los 5 partidos se juegan el martes desde las 20 hs. La Copa Imperio Gamer se juega cada dos semanas los jueves (la ida de cuartos, el miércoles 30 de diciembre). Los playoffs arrancan cuando termina la Liga, el martes 23 de febrero.</p></div>
     <div class="fechas" id="fechas" role="tablist" aria-label="Fecha" data-revelar></div>
     <div id="fecha-detalle" aria-live="polite"></div>
   </section>
@@ -319,7 +319,7 @@ function pintarFechas() {
   }
   $("fechas").innerHTML = calendario.map((c) => {
     const sel = c.clave === elegida;
-    if (c.tipo === "copaLiga") return `<button type="button" role="tab" data-c="${c.clave}" aria-selected="${sel}" class="copa">Copa · ${c.r.corto}</button>`;
+    if (c.tipo === "copaLiga") return `<button type="button" role="tab" data-c="${c.clave}" aria-selected="${sel}" class="copa">Playoff · ${c.r.corto}</button>`;
     if (c.tipo === "copa") return `<button type="button" role="tab" data-c="${c.clave}" aria-selected="${sel}" class="copa">Copa IG · ${c.r.corto}</button>`;
     const jugada = c.f.partidos.every((p) => resultados[p.id]);
     return `<button type="button" role="tab" data-c="${c.clave}" aria-selected="${sel}"${jugada ? ' class="jugada"' : ""}>Fecha ${c.f.numero}</button>`;

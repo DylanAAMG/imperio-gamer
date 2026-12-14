@@ -43,7 +43,7 @@ export const COPA_IG = {
 
 // La Copa (playoffs de la Liga): los 8 mejores de la tabla, un partido por ronda, los martes.
 export const COPA_LIGA = {
-  nombre: "Copa",
+  nombre: "Playoff",
   hora: "20 hs",
   rondas: [
     { id: "cl-1", nombre: "Cuartos de final", corto: "Cuartos", fecha: "2027-02-23",

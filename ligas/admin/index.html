@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Resultados de la liga | Imperio Gamer</title>
+<link rel="icon" href="/torneos/img/favicon.png">
+<link rel="stylesheet" href="/comun/sitio.css">
+<style>
+.in{max-width:1000px;margin-inline:auto;padding:32px max(16px,env(safe-area-inset-left)) 64px}
+h1{font:800 clamp(44px,8vw,72px)/1 var(--display);text-transform:uppercase;margin-bottom:8px}
+.ayuda{color:var(--piedra);margin-bottom:22px}
+.acceso{max-width:380px;display:grid;gap:12px}
+.acceso label{font-weight:600}
+input{min-height:48px;padding:10px 12px;border-radius:10px;background:#000;border:1px solid #6b5d53;color:var(--hueso);font:400 17px var(--texto)}
+input:focus{outline:2px solid var(--fuego);outline-offset:0;border-color:var(--fuego)}
+.error{color:var(--rojo);font-weight:600}
+.fecha{margin-top:28px}
+.fecha h2{font:800 34px/1 var(--display);text-transform:uppercase;margin-bottom:4px}
+.fecha p{color:var(--piedra);font-size:15px;margin-bottom:10px}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) 64px 12px 64px minmax(0,1fr) 168px;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;border-radius:12px;background:var(--panel);border:1px solid var(--linea)}
+.fila.cargado{border-color:rgba(255,150,70,.45)}
+.fila .l{text-align:right;font-weight:600;overflow-wrap:anywhere}
+.fila .v{font-weight:600;overflow-wrap:anywhere}
+.fila input{width:64px;text-align:center;font:800 22px var(--display);padding:6px}
+.fila small{grid-column:1/-1;color:var(--piedra)}
+.botones{display:flex;gap:6px;justify-content:flex-end}
+.botones button{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--linea-hi);background:rgba(255,122,20,.12);color:var(--hueso);font:600 14px var(--texto);cursor:pointer}
+.botones button.borrar{background:none;border-color:var(--ceniza);color:var(--piedra)}
+.estado{min-height:1.4em;font-size:14px;color:var(--fuego)}
+@media (max-width:640px){.fila{grid-template-columns:minmax(0,1fr) 56px 56px minmax(0,1fr)}.fila .guion{display:none}.botones{grid-column:1/-1;justify-content:flex-end}.fila input{width:56px}}
+</style>
+</head>
+<body>
+<div class="capa in">
+  <h1>Resultados de la liga</h1>
+  <p class="ayuda">Cargá los goles de cada partido y tocá Guardar. La tabla de la página pública se actualiza sola. <a href="/ligas" target="_blank" rel="noopener">Ver la página de la liga</a>.</p>
+  <form id="acceso" class="acceso">
+    <label for="clave">Contraseña</label>
+    <input id="clave" type="password" required autocomplete="current-password">
+    <span class="error" id="error" hidden></span>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+  <div id="panel" hidden></div>
+</div>
+<script type="module">
+import { LIGA, fixture, jugador, textoDia } from "/ligas/liga.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const fechas = fixture();
+let clave = "";
+let resultados = {};
+
+async function api(metodo, cuerpo, consulta = "") {
+  const r = await fetch(`/api/liga${consulta}`, {
+    method: metodo,
+    cache: "no-store",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${clave}` },
+    body: cuerpo ? JSON.stringify(cuerpo) : undefined,
+  });
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error ?? "Error inesperado.");
+  return d;
+}
+
+function pintar() {
+  $("panel").innerHTML = fechas.map((f) => `<section class="fecha">
+    <h2>Fecha ${f.numero}</h2>
+    <p>${textoDia(f.lunes)} y ${textoDia(f.martes).toLowerCase()} · ${LIGA.hora}</p>
+    ${f.partidos.map((p) => {
+      const r = resultados[p.id];
+      return `<div class="fila${r ? " cargado" : ""}" data-p="${p.id}">
+        <span class="l">${esc(jugador(p.local).nombre)}</span>
+        <input type="number" min="0" max="99" inputmode="numeric" aria-label="Goles de ${esc(jugador(p.local).nombre)}" value="${r ? r.gl : ""}">
+        <span class="guion">-</span>
+        <input type="number" min="0" max="99" inputmode="numeric" aria-label="Goles de ${esc(jugador(p.visitante).nombre)}" value="${r ? r.gv : ""}">
+        <span class="v">${esc(jugador(p.visitante).nombre)}</span>
+        <span class="botones"><button type="button" data-accion="guardar">Guardar</button>${r ? '<button type="button" class="borrar" data-accion="borrar">Borrar</button>' : ""}</span>
+        <small class="estado">${p.dia.dia === "lunes" ? "Lunes" : "Martes"}</small>
+      </div>`;
+    }).join("")}
+  </section>`).join("");
+}
+
+async function cargar() {
+  resultados = (await fetch("/api/liga", { cache: "no-store" }).then((r) => r.json())).resultados;
+  pintar();
+}
+
+$("acceso").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  clave = $("clave").value;
+  // Se valida la contraseña contra el panel de inscripciones.
+  const r = await fetch("/api/admin", { headers: { Authorization: `Bearer ${clave}` }, cache: "no-store" });
+  if (!r.ok) {
+    $("error").textContent = "Contraseña incorrecta.";
+    $("error").hidden = false;
+    return;
+  }
+  $("acceso").hidden = true;
+  $("panel").hidden = false;
+  await cargar();
+});
+
+$("panel").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-accion]");
+  if (!b) return;
+  const fila = b.closest("[data-p]");
+  const estado = fila.querySelector(".estado");
+  const [il, iv] = fila.querySelectorAll("input");
+  try {
+    if (b.dataset.accion === "borrar") {
+      if (!b.dataset.confirmar) {
+        b.dataset.confirmar = "1";
+        b.textContent = "¿Seguro?";
+        setTimeout(() => { if (b.isConnected) { delete b.dataset.confirmar; b.textContent = "Borrar"; } }, 4000);
+        return;
+      }
+      await api("DELETE", null, `?partido=${fila.dataset.p}`);
+      delete resultados[fila.dataset.p];
+    } else {
+      if (il.value === "" || iv.value === "") {
+        estado.textContent = "Completá los goles de los dos jugadores.";
+        return;
+      }
+      const gl = Number(il.value), gv = Number(iv.value);
+      await api("PUT", { partido: fila.dataset.p, gl, gv });
+      resultados[fila.dataset.p] = { gl, gv };
+    }
+    pintar();
+    const nueva = $("panel").querySelector(`[data-p="${fila.dataset.p}"] .estado`);
+    if (nueva) nueva.textContent = b.dataset.accion === "borrar" ? "Resultado borrado." : "Guardado. Ya se ve en la tabla.";
+  } catch (err) {
+    estado.textContent = `No se guardó: ${err.message}`;
+  }
+});
+</script>
+</body>
+</html>

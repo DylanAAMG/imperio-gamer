@@ -44,6 +44,14 @@ const ESQUEMA = [
   `CREATE UNIQUE INDEX IF NOT EXISTS uq_participante ON inscripciones (torneo_id, lower(participante))`,
   `CREATE UNIQUE INDEX IF NOT EXISTS uq_email ON inscripciones (torneo_id, email)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS uq_whatsapp ON inscripciones (torneo_id, whatsapp)`,
+  `CREATE TABLE IF NOT EXISTS liga_resultados (
+     liga_id text NOT NULL,
+     partido_id text NOT NULL,
+     gl integer NOT NULL CHECK (gl BETWEEN 0 AND 99),
+     gv integer NOT NULL CHECK (gv BETWEEN 0 AND 99),
+     actualizado timestamptz NOT NULL DEFAULT now(),
+     PRIMARY KEY (liga_id, partido_id)
+   )`,
 ];
 
 async function prepararEsquema() {
@@ -116,3 +124,21 @@ export async function borrarInscripcion(id) {
   return filas.length > 0;
 }
 
+
+// Resultados de la liga: uno por partido.
+export async function leerResultados(ligaId) {
+  const filas = await consulta(`SELECT partido_id, gl, gv FROM liga_resultados WHERE liga_id = $1`, [ligaId]);
+  return Object.fromEntries(filas.map((f) => [f.partido_id, { gl: Number(f.gl), gv: Number(f.gv) }]));
+}
+
+export async function guardarResultado(ligaId, partidoId, gl, gv) {
+  await consulta(
+    `INSERT INTO liga_resultados (liga_id, partido_id, gl, gv) VALUES ($1, $2, $3, $4)
+     ON CONFLICT (liga_id, partido_id) DO UPDATE SET gl = EXCLUDED.gl, gv = EXCLUDED.gv, actualizado = now()`,
+    [ligaId, partidoId, gl, gv]
+  );
+}
+
+export async function borrarResultado(ligaId, partidoId) {
+  await consulta(`DELETE FROM liga_resultados WHERE liga_id = $1 AND partido_id = $2`, [ligaId, partidoId]);
+}

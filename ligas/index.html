@@ -84,6 +84,47 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
 .premios span{color:var(--fuego);font-weight:600}
 .cierre{text-align:center;display:grid;justify-items:center;gap:14px}
 .cierre p{color:var(--piedra);max-width:52ch}
+
+/* Tabla de posiciones */
+.tabla-pos{padding:6px}
+.tabla-scroll{overflow-x:auto}
+.tabla-pos table{width:100%;min-width:620px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tabla-pos th,.tabla-pos td{padding:12px 10px;text-align:center;border-bottom:1px solid var(--linea)}
+.tabla-pos th{font-size:14px;font-weight:600;color:var(--piedra)}
+.tabla-pos abbr{text-decoration:none;cursor:help}
+.tabla-pos .izq{text-align:left}
+.tabla-pos tbody tr:last-child td{border-bottom:0}
+.tabla-pos td.pos{width:52px;font:800 22px/1 var(--display);color:var(--piedra);box-shadow:inset 4px 0 0 transparent}
+.tabla-pos tr.copa td.pos{color:var(--fuego);box-shadow:inset 4px 0 0 var(--ascua)}
+.tabla-pos tr.baja td.pos{color:var(--rojo);box-shadow:inset 4px 0 0 var(--rojo)}
+.tabla-pos td.nom{font-weight:600;min-width:170px}
+.tabla-pos td.pts{font:800 24px/1 var(--display);color:var(--fuego)}
+.pend{color:#8a7f77;font-weight:400;font-style:italic}
+@media (max-width:700px){
+  .tabla-pos table{min-width:540px}
+  .tabla-pos th,.tabla-pos td{padding:11px 7px}
+  .tabla-pos td.pos,.tabla-pos th:first-child{position:sticky;left:0;z-index:1;background:#190f0a;width:40px}
+  .tabla-pos td.nom,.tabla-pos th.izq{position:sticky;left:40px;z-index:1;background:#190f0a;min-width:130px;box-shadow:8px 0 12px -8px rgba(0,0,0,.8)}
+}
+.copa-ig{margin:6px 0 0;padding-left:1.4em;display:grid;gap:4px;color:var(--hueso)}
+
+/* Fixture */
+.fechas{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.fechas button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--linea);background:rgba(20,14,10,.6);color:var(--piedra);font:600 15px var(--texto);cursor:pointer}
+.fechas button.jugada{color:var(--hueso)}
+.fechas button[aria-selected=true]{background:linear-gradient(180deg,var(--fuego),var(--ascua));border-color:transparent;color:#140800}
+.fecha-dias{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:860px){.fecha-dias{grid-template-columns:1fr}}
+.dia{display:grid;gap:10px;align-content:start}
+.dia h3{font-size:24px;color:var(--piedra)}
+.partido{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--linea)}
+.partido.jugado{border-color:rgba(255,150,70,.32)}
+.partido .loc{text-align:right;font-weight:600;overflow-wrap:anywhere}
+.partido .vis{font-weight:600;overflow-wrap:anywhere}
+.partido .gana{color:var(--fuego)}
+.marc{min-width:76px;text-align:center;font:800 28px/1 var(--display);padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.4);border:1px solid var(--linea)}
+.marc span{color:var(--piedra)}
+.marc.vs{font-size:20px;color:var(--piedra)}
 </style>
 </head>
 <body>
@@ -102,16 +143,35 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
 
 <main>
   <section class="portada in">
-    <span class="pill">Temporada 1 · Inscripción próximamente</span>
+    <span class="pill" id="estado-liga">Temporada 1 · Arranca el lunes 21 de diciembre</span>
     <h1>Liga <span>FIFA 26</span></h1>
     <p>Una temporada entera de FIFA 26: liga todos contra todos, playoffs y Copa Imperio Gamer. Las fechas se juegan lunes y martes desde las 20 hs.</p>
     <div class="cifras">
       <span><b>10</b> jugadores</span><span><b>9</b> fechas de liga</span><span><b>3</b> títulos</span>
     </div>
     <div class="acciones">
-      <a class="btn" href="https://discord.gg/DEGWV3vEn" target="_blank" rel="noopener">Unirme al Discord</a>
-      <a class="btn ghost" href="https://wa.me/5491122602953?text=Hola!%20Quiero%20anotarme%20en%20la%20Liga%20FIFA%2026%20de%20Imperio%20Gamer" target="_blank" rel="noopener">Quiero jugar la liga</a>
+      <a class="btn" href="#tabla">Ver la tabla</a>
+      <a class="btn ghost" href="#fixture">Ver el fixture</a>
     </div>
+  </section>
+
+  <section class="bloque in" id="tabla">
+    <div class="cabeza" data-revelar><span class="pill">Liga · Temporada 1</span><h2>Tabla de posiciones</h2><p>3 puntos por partido ganado, 1 por empate y 0 por derrota. A igual puntaje define la diferencia de gol y después los goles a favor.</p></div>
+    <div class="panel tabla-pos" data-revelar>
+      <div class="tabla-scroll" tabindex="0" aria-label="Tabla de posiciones">
+        <table>
+          <thead><tr><th scope="col"><abbr title="Posición">#</abbr></th><th scope="col" class="izq">Jugador</th><th scope="col"><abbr title="Partidos jugados">PJ</abbr></th><th scope="col"><abbr title="Partidos ganados">PG</abbr></th><th scope="col"><abbr title="Partidos empatados">PE</abbr></th><th scope="col"><abbr title="Partidos perdidos">PP</abbr></th><th scope="col"><abbr title="Goles a favor">GF</abbr></th><th scope="col"><abbr title="Goles en contra">GC</abbr></th><th scope="col"><abbr title="Diferencia de gol">DG</abbr></th><th scope="col"><abbr title="Puntos">Pts</abbr></th></tr></thead>
+          <tbody id="tabla-cuerpo"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="leyenda" data-revelar><span>Del 1° al 8°: clasifican a la Copa</span><span class="baja">9° y 10°: descienden</span></div>
+  </section>
+
+  <section class="bloque in" id="fixture">
+    <div class="cabeza" data-revelar><span class="pill">9 fechas</span><h2>Fixture</h2><p>Todos los partidos arrancan a las 20 hs: la mitad de la fecha se juega el lunes y la otra mitad el martes.</p></div>
+    <div class="fechas" id="fechas" role="tablist" aria-label="Fecha" data-revelar></div>
+    <div id="fecha-detalle" aria-live="polite"></div>
   </section>
 
   <section class="bloque in">
@@ -133,13 +193,7 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
   </section>
 
   <section class="bloque in" id="liga">
-    <div class="cabeza" data-revelar><span class="pill">Título 1</span><h2>La Liga</h2><p>Cada jugador enfrenta una vez a cada uno de los otros 9. El que tenga más puntos al terminar las 9 fechas es el campeón de Liga.</p></div>
-    <div data-revelar>
-      <div class="tabla" aria-label="Tabla final: del 1° al 8° clasifican a la Copa, 9° y 10° descienden">
-        <div>1°</div><div>2°</div><div>3°</div><div>4°</div><div>5°</div><div>6°</div><div>7°</div><div>8°</div><div class="baja">9°</div><div class="baja">10°</div>
-      </div>
-      <div class="leyenda"><span>Clasifican a la Copa</span><span class="baja">Descienden: quedan afuera del próximo torneo</span></div>
-    </div>
+    <div class="cabeza" data-revelar><span class="pill">Título 1</span><h2>La Liga</h2><p>Cada jugador enfrenta una vez a cada uno de los otros 9. El que tenga más puntos al terminar las 9 fechas es el campeón de Liga. La tabla final también define quién entra a la Copa y quién desciende.</p></div>
   </section>
 
   <section class="bloque in" id="copa">
@@ -166,7 +220,7 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
   <section class="bloque in" id="libertadores">
     <div class="cabeza" data-revelar><span class="pill">Título 3</span><h2>Copa Imperio Gamer</h2></div>
     <div class="tres" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr)">
-      <div class="panel tarjeta" data-revelar><span class="grande">8</span><h3>Participantes</h3><p>En la primera temporada la juegan los primeros 8 inscriptos.</p></div>
+      <div class="panel tarjeta" data-revelar><span class="grande">8</span><h3>Participantes</h3><p>En la primera temporada la juegan los primeros 8 inscriptos:</p><ol class="copa-ig" id="copa-ig"></ol></div>
       <div class="panel tarjeta" data-revelar style="--d:1"><h3>Cómo se juega</h3>
         <ul>
           <li>Sorteo de los cruces y se empieza a jugar directo.</li>
@@ -191,11 +245,10 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
   </section>
 
   <section class="bloque in cierre" data-revelar>
-    <h2>Son solo 10 lugares</h2>
-    <p>La inscripción abre pronto. Sumate al Discord o escribinos por WhatsApp para enterarte primero.</p>
+    <h2>Seguí la liga</h2>
+    <p>Resultados, cruces y novedades de cada fecha en el Discord de Imperio Gamer.</p>
     <div class="acciones" style="margin-top:6px">
       <a class="btn" href="https://discord.gg/DEGWV3vEn" target="_blank" rel="noopener">Unirme al Discord</a>
-      <a class="btn ghost" href="https://wa.me/5491122602953?text=Hola!%20Quiero%20anotarme%20en%20la%20Liga%20FIFA%2026%20de%20Imperio%20Gamer" target="_blank" rel="noopener">Quiero jugar la liga</a>
     </div>
   </section>
 </main>
@@ -206,6 +259,81 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
   </div>
 </footer>
 </div>
-<script type="module" src="/comun/sitio.js"></script>
+<script type="module">
+import { revelar } from "/comun/sitio.js";
+import { LIGA, fixture, jugador, tabla, textoDia } from "/ligas/liga.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const fechas = fixture();
+let resultados = {};
+let elegida = null;
+
+const nombre = (id) => {
+  const j = jugador(id);
+  return j.pendiente ? `<span class="pend">${esc(j.nombre)}</span>` : esc(j.nombre);
+};
+
+function pintarTabla() {
+  const filas = tabla(resultados);
+  $("tabla-cuerpo").innerHTML = filas.map((f, i) => {
+    const zona = i < LIGA.clasificanCopa ? "copa" : i >= filas.length - LIGA.descienden ? "baja" : "";
+    const dg = f.dg > 0 ? `+${f.dg}` : f.dg;
+    return `<tr class="${zona}"><td class="pos">${i + 1}</td><td class="izq nom">${nombre(f.id)}</td><td>${f.pj}</td><td>${f.pg}</td><td>${f.pe}</td><td>${f.pp}</td><td>${f.gf}</td><td>${f.gc}</td><td>${dg}</td><td class="pts">${f.pts}</td></tr>`;
+  }).join("");
+}
+
+function pintarFechas() {
+  if (elegida === null) {
+    const proxima = fechas.find((f) => f.partidos.some((p) => !resultados[p.id]));
+    elegida = (proxima ?? fechas[fechas.length - 1]).numero;
+  }
+  $("fechas").innerHTML = fechas.map((f) => {
+    const jugada = f.partidos.every((p) => resultados[p.id]);
+    return `<button type="button" role="tab" data-f="${f.numero}" aria-selected="${f.numero === elegida}"${jugada ? ' class="jugada"' : ""}>Fecha ${f.numero}</button>`;
+  }).join("");
+  const f = fechas.find((x) => x.numero === elegida);
+  const grupo = (dia) => {
+    const ps = f.partidos.filter((p) => p.dia.iso === dia.iso);
+    return `<div class="dia"><h3>${textoDia(dia)} · ${LIGA.hora}</h3>${ps.map((p) => {
+      const r = resultados[p.id];
+      const centro = r ? `<b class="marc">${r.gl} <span>-</span> ${r.gv}</b>` : `<b class="marc vs">vs</b>`;
+      const gana = r && r.gl !== r.gv ? (r.gl > r.gv ? "l" : "v") : "";
+      return `<div class="partido${r ? " jugado" : ""}"><span class="loc${gana === "l" ? " gana" : ""}">${nombre(p.local)}</span>${centro}<span class="vis${gana === "v" ? " gana" : ""}">${nombre(p.visitante)}</span></div>`;
+    }).join("")}</div>`;
+  };
+  $("fecha-detalle").innerHTML = `<div class="fecha-dias">${grupo(f.lunes)}${grupo(f.martes)}</div>`;
+}
+
+function pintarEstado() {
+  const jugados = Object.keys(resultados).length;
+  const total = fechas.length * fechas[0].partidos.length;
+  if (jugados === 0) $("estado-liga").textContent = `Temporada 1 · Arranca el ${textoDia(fechas[0].lunes).toLowerCase()}`;
+  else if (jugados < total) $("estado-liga").textContent = `Temporada 1 · En juego: fecha ${elegidaActual()}`;
+  else $("estado-liga").textContent = "Temporada 1 · Liga terminada";
+}
+const elegidaActual = () => (fechas.find((f) => f.partidos.some((p) => !resultados[p.id])) ?? fechas[fechas.length - 1]).numero;
+
+$("copa-ig").innerHTML = LIGA.jugadores.slice(0, 8).map((j) => `<li>${esc(j.nombre)}</li>`).join("");
+$("fechas").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-f]");
+  if (!b) return;
+  elegida = Number(b.dataset.f);
+  pintarFechas();
+});
+
+async function cargar() {
+  try {
+    const r = await fetch("/api/liga", { cache: "no-store" });
+    if (r.ok) resultados = (await r.json()).resultados;
+  } catch { /* sin conexión se muestra el fixture sin resultados */ }
+  pintarTabla();
+  pintarFechas();
+  pintarEstado();
+  revelar();
+}
+cargar();
+setInterval(cargar, 60000);
+</script>
 </body>
 </html>

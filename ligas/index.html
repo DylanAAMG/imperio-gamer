@@ -188,7 +188,7 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
   </section>
 
   <section class="bloque in" id="fixture">
-    <div class="cabeza" data-revelar><span class="pill">9 fechas</span><h2>Fixture</h2><p>Una fecha de liga por semana: los 5 partidos se juegan el martes desde las 20 hs. La Copa Imperio Gamer se juega cada dos semanas los jueves; la ida de cuartos es el miércoles 30 de diciembre.</p></div>
+    <div class="cabeza" data-revelar><span class="pill">9 fechas</span><h2>Fixture</h2><p>Una fecha de liga por semana: los 5 partidos se juegan el martes desde las 20 hs. La Copa Imperio Gamer se juega cada dos semanas los jueves (la ida de cuartos, el miércoles 30 de diciembre). La Copa arranca cuando termina la Liga, el martes 23 de febrero.</p></div>
     <div class="fechas" id="fechas" role="tablist" aria-label="Fecha" data-revelar></div>
     <div id="fecha-detalle" aria-live="polite"></div>
   </section>
@@ -216,17 +216,17 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
   </section>
 
   <section class="bloque in" id="copa">
-    <div class="cabeza" data-revelar><span class="pill">Título 2</span><h2>La Copa</h2><p>Playoffs con los 8 mejores de la tabla final de la Liga.</p></div>
+    <div class="cabeza" data-revelar><span class="pill">Título 2</span><h2>La Copa</h2><p>Playoffs con los 8 mejores de la tabla final de la Liga. Arranca el martes 23 de febrero, con una ronda por semana.</p></div>
     <div class="llave-scroll" data-revelar tabindex="0" aria-label="Llave de la Copa">
       <div class="llave">
-        <section class="ronda"><h3>Cuartos</h3><div class="partidos">
+        <section class="ronda"><h3>Cuartos · 23/2</h3><div class="partidos">
           <div class="par"><div class="celda"><div class="cruce"><div><b>1°</b> de la Liga</div><div><b>8°</b> de la Liga</div></div></div><div class="celda"><div class="cruce"><div><b>4°</b> de la Liga</div><div><b>5°</b> de la Liga</div></div></div></div>
           <div class="par"><div class="celda"><div class="cruce"><div><b>2°</b> de la Liga</div><div><b>7°</b> de la Liga</div></div></div><div class="celda"><div class="cruce"><div><b>3°</b> de la Liga</div><div><b>6°</b> de la Liga</div></div></div></div>
         </div></section>
-        <section class="ronda sigue"><h3>Semis</h3><div class="partidos">
+        <section class="ronda sigue"><h3>Semis · 2/3</h3><div class="partidos">
           <div class="par"><div class="celda"><div class="cruce"><div class="gris">Ganador 1° vs 8°</div><div class="gris">Ganador 4° vs 5°</div></div></div><div class="celda"><div class="cruce"><div class="gris">Ganador 2° vs 7°</div><div class="gris">Ganador 3° vs 6°</div></div></div></div>
         </div></section>
-        <section class="ronda sigue"><h3>Final</h3><div class="partidos">
+        <section class="ronda sigue"><h3>Final · 9/3</h3><div class="partidos">
           <div class="celda"><div class="cruce"><div class="gris">Ganador semi 1</div><div class="gris">Ganador semi 2</div></div></div>
         </div></section>
         <section class="ronda sigue campeon"><h3>Campeón</h3><div class="partidos">
@@ -282,16 +282,18 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
 </div>
 <script type="module">
 import { revelar } from "/comun/sitio.js";
-import { COPA_IG, LIGA, fixture, jugador, rondasCopa, tabla, textoDia } from "/ligas/liga.js";
+import { COPA_IG, COPA_LIGA, LIGA, fixture, jugador, rondasCopa, rondasCopaLiga, tabla, textoDia } from "/ligas/liga.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const fechas = fixture();
 const copa = rondasCopa();
+const copaLiga = rondasCopaLiga();
 // Liga y Copa Imperio Gamer juntas, en orden de fecha.
 const calendario = [
   ...fechas.map((f) => ({ clave: `l${f.numero}`, tipo: "liga", iso: f.dia.iso, f })),
   ...copa.map((r) => ({ clave: r.id, tipo: "copa", iso: r.dia.iso, r })),
+  ...copaLiga.map((r) => ({ clave: r.id, tipo: "copaLiga", iso: r.dia.iso, r })),
 ].sort((a, b) => a.iso.localeCompare(b.iso));
 let resultados = {};
 let elegida = null;
@@ -317,6 +319,7 @@ function pintarFechas() {
   }
   $("fechas").innerHTML = calendario.map((c) => {
     const sel = c.clave === elegida;
+    if (c.tipo === "copaLiga") return `<button type="button" role="tab" data-c="${c.clave}" aria-selected="${sel}" class="copa">Copa · ${c.r.corto}</button>`;
     if (c.tipo === "copa") return `<button type="button" role="tab" data-c="${c.clave}" aria-selected="${sel}" class="copa">Copa IG · ${c.r.corto}</button>`;
     const jugada = c.f.partidos.every((p) => resultados[p.id]);
     return `<button type="button" role="tab" data-c="${c.clave}" aria-selected="${sel}"${jugada ? ' class="jugada"' : ""}>Fecha ${c.f.numero}</button>`;
@@ -325,6 +328,18 @@ function pintarFechas() {
   const barra = $("fechas"), activa = barra.querySelector('[aria-selected="true"]');
   if (activa && barra.scrollWidth > barra.clientWidth) barra.scrollLeft = activa.offsetLeft - (barra.clientWidth - activa.offsetWidth) / 2;
   const c = calendario.find((x) => x.clave === elegida);
+  if (c.tipo === "copaLiga") {
+    // Cuando termina la Liga, los cuartos muestran los nombres según la tabla final.
+    const ligaTerminada = fechas.every((f) => f.partidos.every((p) => resultados[p.id]));
+    const final = ligaTerminada ? tabla(resultados) : null;
+    const lado = (txt) => {
+      const m = final && /^(\d+)° de la Liga$/.exec(txt);
+      return m ? nombre(final[Number(m[1]) - 1].id) : `<span class="pend">${esc(txt)}</span>`;
+    };
+    const filas = c.r.cruces.map(([a, b]) => `<div class="partido"><span class="loc">${lado(a)}</span><b class="marc vs">vs</b><span class="vis">${lado(b)}</span></div>`).join("");
+    $("fecha-detalle").innerHTML = `<div class="fecha-dias"><div class="dia"><p class="copa-titulo">${COPA_LIGA.nombre} · ${c.r.nombre}</p><h3>${textoDia(c.r.dia)} · ${COPA_LIGA.hora}</h3>${filas}<p class="nota">Juegan los 8 mejores de la tabla final de la Liga, a un partido.</p></div></div>`;
+    return;
+  }
   if (c.tipo === "copa") {
     const filas = Array.from({ length: c.r.partidos }, () => `<div class="partido"><span class="loc"><span class="pend">A confirmar</span></span><b class="marc vs">vs</b><span class="vis"><span class="pend">A confirmar</span></span></div>`).join("");
     $("fecha-detalle").innerHTML = `<div class="fecha-dias"><div class="dia"><p class="copa-titulo">${COPA_IG.nombre} · ${c.r.nombre}</p><h3>${textoDia(c.r.dia)} · ${COPA_IG.hora}</h3>${filas}<p class="nota">Los rivales se conocen con el sorteo de los cruces.</p></div></div>`;

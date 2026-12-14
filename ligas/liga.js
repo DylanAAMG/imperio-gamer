@@ -41,6 +41,19 @@ export const COPA_IG = {
   ],
 };
 
+// La Copa (playoffs de la Liga): los 8 mejores de la tabla, un partido por ronda, los martes.
+export const COPA_LIGA = {
+  nombre: "Copa",
+  hora: "20 hs",
+  rondas: [
+    { id: "cl-1", nombre: "Cuartos de final", corto: "Cuartos", fecha: "2027-02-23",
+      cruces: [["1° de la Liga", "8° de la Liga"], ["4° de la Liga", "5° de la Liga"], ["2° de la Liga", "7° de la Liga"], ["3° de la Liga", "6° de la Liga"]] },
+    { id: "cl-2", nombre: "Semifinales", corto: "Semis", fecha: "2027-03-02",
+      cruces: [["Ganador 1° vs 8°", "Ganador 4° vs 5°"], ["Ganador 2° vs 7°", "Ganador 3° vs 6°"]] },
+    { id: "cl-3", nombre: "Final", corto: "Final", fecha: "2027-03-09", cruces: [["Ganador semi 1", "Ganador semi 2"]] },
+  ],
+};
+
 export const jugador = (id) => LIGA.jugadores.find((j) => j.id === id);
 
 function sumarDias(iso, n) {
@@ -98,5 +111,6 @@ export function tabla(resultados) {
 }
 
 export const rondasCopa = () => COPA_IG.rondas.map((r) => ({ ...r, dia: sumarDias(r.fecha, 0) }));
+export const rondasCopaLiga = () => COPA_LIGA.rondas.map((r) => ({ ...r, dia: sumarDias(r.fecha, 0) }));
 
 export const textoDia = (d) => `${d.dia[0].toUpperCase()}${d.dia.slice(1)} ${d.numero} de ${d.mes}`;

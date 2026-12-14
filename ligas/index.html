@@ -3,31 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ligas | Imperio Gamer</title>
-<meta name="description" content="Ligas de esports de Imperio Gamer: competí con tu equipo durante toda la temporada. Próximamente.">
+<title>Liga FIFA 26 | Imperio Gamer</title>
+<meta name="description" content="Liga FIFA 26 de Imperio Gamer, temporada 1: 10 jugadores, 9 fechas todos contra todos, Copa con los 8 mejores y Copa Libertadores.">
 <meta name="theme-color" content="#050302">
 <link rel="icon" href="/torneos/img/favicon.png">
-<meta property="og:title" content="Ligas | Imperio Gamer">
-<meta property="og:description" content="Competí con tu equipo durante toda la temporada. Próximamente.">
+<meta property="og:title" content="Liga FIFA 26 | Imperio Gamer">
+<meta property="og:description" content="Temporada 1: 10 jugadores, 9 fechas todos contra todos, Copa y Copa Libertadores.">
 <meta property="og:image" content="https://imperio-gamer.vercel.app/torneos/img/og.jpg">
 <link rel="preload" href="/torneos/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comun/sitio.css">
 <style>
-.ligas{max-width:1180px;margin-inline:auto;padding:clamp(48px,9vw,110px) max(16px,env(safe-area-inset-left)) clamp(40px,6vw,72px);display:grid;justify-items:center;text-align:center}
-.estado{font:600 14px/1 var(--texto);padding:8px 14px;border-radius:999px;background:rgba(255,122,20,.13);color:var(--fuego);border:1px solid rgba(255,150,70,.3)}
-.ligas h1{margin-top:20px;font:800 clamp(84px,17vw,190px)/.82 var(--display);text-transform:uppercase;background:linear-gradient(180deg,#fff3e0,var(--fuego) 50%,var(--ascua));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(255,110,20,.3))}
-.ligas>p{margin-top:18px;max-width:50ch;font-size:clamp(18px,2.2vw,21px);color:var(--piedra)}
-.acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
-.como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;margin-top:clamp(40px,7vw,72px);text-align:left}
-.como .panel{padding:24px}
-.como h2{font:800 30px/1 var(--display);text-transform:uppercase}
-.como p{margin-top:8px;color:var(--piedra);font-size:16px}
-@media (max-width:760px){.como{grid-template-columns:1fr}}
+.in{max-width:1180px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left))}
+.pill{display:inline-block;font:600 14px/1 var(--texto);padding:8px 14px;border-radius:999px;background:rgba(255,122,20,.13);color:var(--fuego);border:1px solid rgba(255,150,70,.3)}
+h2{font:800 clamp(42px,6vw,68px)/.95 var(--display);text-transform:uppercase;text-wrap:balance}
+h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
+.bloque{padding-block:clamp(40px,7vw,84px)}
+.cabeza{display:grid;gap:14px;justify-items:start;margin-bottom:30px;max-width:680px}
+.cabeza p{color:var(--piedra);font-size:18px}
+
+/* Portada */
+.portada{display:grid;justify-items:center;text-align:center;padding-block:clamp(44px,8vw,96px) clamp(16px,3vw,32px)}
+.portada h1{margin-top:18px;font:800 clamp(80px,15vw,176px)/.84 var(--display);text-transform:uppercase}
+.portada h1 span{display:block;background:linear-gradient(180deg,#fff3e0,var(--fuego) 50%,var(--ascua));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(255,110,20,.3))}
+.portada>p{margin-top:18px;max-width:52ch;font-size:clamp(18px,2.2vw,21px);color:var(--piedra)}
+.cifras{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.cifras span{padding:10px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--linea);font-weight:600}
+.cifras b{font:800 24px/1 var(--display);color:var(--fuego);margin-right:4px}
+.acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
 @media (prefers-reduced-motion:no-preference){
-  .ligas>*{animation:subir .8s cubic-bezier(.2,.8,.2,1) both}
-  .ligas>*:nth-child(2){animation-delay:.1s}.ligas>*:nth-child(3){animation-delay:.22s}.ligas>*:nth-child(4){animation-delay:.34s}
+  .portada>*{animation:subir .8s cubic-bezier(.2,.8,.2,1) both}
+  .portada>*:nth-child(2){animation-delay:.1s}.portada>*:nth-child(3){animation-delay:.2s}.portada>*:nth-child(4){animation-delay:.3s}.portada>*:nth-child(5){animation-delay:.4s}
   @keyframes subir{from{opacity:0;transform:translateY(22px)}}
 }
+
+/* Tarjetas */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.tres{grid-template-columns:1fr}}
+.tarjeta{padding:26px;display:grid;gap:10px;align-content:start}
+.tarjeta p,.tarjeta li{color:var(--piedra)}
+.tarjeta .grande{font:800 56px/1 var(--display);color:var(--fuego)}
+.tarjeta ul{margin:4px 0 0;padding-left:1.1em;display:grid;gap:6px}
+.titulo-num{justify-self:start;font-weight:600;font-size:14px;color:var(--fuego)}
+
+/* Tabla de la Liga */
+.tabla{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+.tabla div{display:grid;place-items:center;min-height:64px;border-radius:12px;font:800 clamp(22px,3vw,30px)/1 var(--display);border:1px solid rgba(255,150,70,.45);background:rgba(255,122,20,.1);color:var(--fuego)}
+.tabla div.baja{border-color:rgba(255,107,87,.55);background:rgba(255,107,87,.1);color:var(--rojo)}
+@media (max-width:640px){.tabla{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;color:var(--piedra);font-size:15px}
+.leyenda span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:-1px;background:var(--ascua)}
+.leyenda span.baja::before{background:var(--rojo)}
+.puntos{margin-top:22px;display:grid;gap:8px;padding-left:1.1em;color:var(--piedra)}
+.puntos b{color:var(--hueso)}
+
+/* Llave de la Copa */
+.llave-scroll{overflow-x:auto;padding-bottom:8px}
+.llave{display:grid;grid-template-columns:repeat(4,minmax(170px,1fr));column-gap:28px;min-width:760px}
+.ronda{display:flex;flex-direction:column}
+.ronda h3{font-size:22px;color:var(--piedra);margin-bottom:10px}
+.ronda.campeon h3{color:var(--fuego)}
+.partidos{flex:1;display:flex;flex-direction:column}
+.par{flex:2;display:flex;flex-direction:column;position:relative}
+.celda{flex:1;display:flex;align-items:center;padding-block:6px;position:relative}
+.cruce{width:100%;border-radius:12px;overflow:hidden;background:var(--panel);border:1px solid var(--linea)}
+.cruce div{padding:10px 14px;font-weight:600}
+.cruce div+div{border-top:1px solid var(--linea)}
+.cruce b{color:var(--fuego);margin-right:4px}
+.cruce .gris{color:var(--piedra);font-weight:400}
+.copa-final{display:grid;place-items:center;min-height:70px;border-radius:14px;font:800 26px/1 var(--display);text-transform:uppercase;color:#140800;background:linear-gradient(180deg,var(--fuego),var(--ascua));box-shadow:0 14px 40px -12px rgba(255,122,20,.8)}
+.par::after{content:"";position:absolute;right:-15px;top:25%;bottom:25%;border-right:2px solid var(--ceniza)}
+.par .celda::after,.ronda:not(.campeon) .partidos>.celda::after{content:"";position:absolute;right:-15px;top:50%;width:15px;border-top:2px solid var(--ceniza)}
+.sigue .celda::before{content:"";position:absolute;left:-14px;top:50%;width:14px;border-top:2px solid var(--ceniza)}
+
+/* Descenso y premios */
+.descenso{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:22px 26px;border-radius:var(--radio);border:1px solid rgba(255,107,87,.5);background:rgba(255,107,87,.07)}
+.descenso .pill{background:rgba(255,107,87,.15);color:var(--rojo);border-color:rgba(255,107,87,.45)}
+.descenso p{font-size:18px}
+.premios{display:grid;gap:10px;max-width:720px}
+.premios div{display:flex;justify-content:space-between;gap:16px;padding:16px 20px;border-radius:14px;background:var(--panel);border:1px solid var(--linea)}
+.premios span{color:var(--fuego);font-weight:600}
+.cierre{text-align:center;display:grid;justify-items:center;gap:14px}
+.cierre p{color:var(--piedra);max-width:52ch}
 </style>
 </head>
 <body>
@@ -44,24 +100,109 @@
   </div>
 </header>
 
-<main class="ligas">
-  <span class="estado">Próximamente</span>
-  <h1>Ligas</h1>
-  <p>Estamos armando la primera liga de Imperio Gamer: competí con tu equipo durante toda la temporada. Sumate al Discord para enterarte primero cuando abra la inscripción.</p>
-  <div class="acciones">
-    <a class="btn" href="https://discord.gg/DEGWV3vEn" target="_blank" rel="noopener">Unirme al Discord</a>
-    <a class="btn ghost" href="https://wa.me/5491122602953?text=Hola!%20Quiero%20saber%20cuando%20abre%20la%20liga%20de%20Imperio%20Gamer" target="_blank" rel="noopener">Avisame por WhatsApp</a>
-  </div>
-  <div class="como">
-    <div class="panel" data-revelar><h2>Con tu equipo</h2><p>Te anotás con tu equipo y juegan juntos toda la temporada.</p></div>
-    <div class="panel" data-revelar style="--d:1"><h2>Varias fechas</h2><p>Partidos a lo largo de la temporada, no un solo día.</p></div>
-    <div class="panel" data-revelar style="--d:2"><h2>Tabla de posiciones</h2><p>Cada partido suma puntos hasta definir al campeón.</p></div>
-  </div>
+<main>
+  <section class="portada in">
+    <span class="pill">Temporada 1 · Inscripción próximamente</span>
+    <h1>Liga <span>FIFA 26</span></h1>
+    <p>Una temporada entera de FIFA 26: liga todos contra todos, playoffs y Copa Libertadores. Partidos entre semana, a la noche.</p>
+    <div class="cifras">
+      <span><b>10</b> jugadores</span><span><b>9</b> fechas de liga</span><span><b>3</b> títulos</span>
+    </div>
+    <div class="acciones">
+      <a class="btn" href="https://discord.gg/DEGWV3vEn" target="_blank" rel="noopener">Unirme al Discord</a>
+      <a class="btn ghost" href="https://wa.me/5491122602953?text=Hola!%20Quiero%20anotarme%20en%20la%20Liga%20FIFA%2026%20de%20Imperio%20Gamer" target="_blank" rel="noopener">Quiero jugar la liga</a>
+    </div>
+  </section>
+
+  <section class="bloque in">
+    <div class="cabeza" data-revelar><span class="pill">Lo básico</span><h2>Cómo se juega</h2></div>
+    <div class="tres">
+      <div class="panel tarjeta" data-revelar><span class="grande">19–20 hs</span><h3>Entre semana</h3><p>Los partidos se juegan de lunes a viernes, alrededor de las 7 u 8 de la noche.</p></div>
+      <div class="panel tarjeta" data-revelar style="--d:1"><span class="grande">A coordinar</span><h3>Día y hora</h3><p>El día y la hora exacta de cada partido se arreglan con los jugadores.</p></div>
+      <div class="panel tarjeta" data-revelar style="--d:2"><span class="grande">3 títulos</span><h3>Premios</h3><p>Los premios de cada título están a definir.</p></div>
+    </div>
+  </section>
+
+  <section class="bloque in">
+    <div class="cabeza" data-revelar><span class="pill">Los títulos</span><h2>Liga, Copa y Libertadores</h2></div>
+    <div class="tres">
+      <div class="panel tarjeta" data-revelar><span class="titulo-num">Título 1</span><h3>Liga</h3><p>9 fechas, todos contra todos. Gana el que más puntos sume.</p></div>
+      <div class="panel tarjeta" data-revelar style="--d:1"><span class="titulo-num">Título 2</span><h3>Copa</h3><p>Playoffs con los 8 mejores de la Liga: 1° vs 8°, 2° vs 7°, 3° vs 6° y 4° vs 5°.</p></div>
+      <div class="panel tarjeta" data-revelar style="--d:2"><span class="titulo-num">Título 3</span><h3>Copa Libertadores</h3><p>En la primera temporada la juegan los primeros 8 inscriptos.</p></div>
+    </div>
+  </section>
+
+  <section class="bloque in" id="liga">
+    <div class="cabeza" data-revelar><span class="pill">Título 1</span><h2>La Liga</h2><p>Cada jugador enfrenta una vez a cada uno de los otros 9. El que tenga más puntos al terminar las 9 fechas es el campeón de Liga.</p></div>
+    <div data-revelar>
+      <div class="tabla" aria-label="Tabla final: del 1° al 8° clasifican a la Copa, 9° y 10° descienden">
+        <div>1°</div><div>2°</div><div>3°</div><div>4°</div><div>5°</div><div>6°</div><div>7°</div><div>8°</div><div class="baja">9°</div><div class="baja">10°</div>
+      </div>
+      <div class="leyenda"><span>Clasifican a la Copa</span><span class="baja">Descienden: quedan afuera del próximo torneo</span></div>
+    </div>
+  </section>
+
+  <section class="bloque in" id="copa">
+    <div class="cabeza" data-revelar><span class="pill">Título 2</span><h2>La Copa</h2><p>Playoffs con los 8 mejores de la tabla final de la Liga.</p></div>
+    <div class="llave-scroll" data-revelar tabindex="0" aria-label="Llave de la Copa">
+      <div class="llave">
+        <section class="ronda"><h3>Cuartos</h3><div class="partidos">
+          <div class="par"><div class="celda"><div class="cruce"><div><b>1°</b> de la Liga</div><div><b>8°</b> de la Liga</div></div></div><div class="celda"><div class="cruce"><div><b>4°</b> de la Liga</div><div><b>5°</b> de la Liga</div></div></div></div>
+          <div class="par"><div class="celda"><div class="cruce"><div><b>2°</b> de la Liga</div><div><b>7°</b> de la Liga</div></div></div><div class="celda"><div class="cruce"><div><b>3°</b> de la Liga</div><div><b>6°</b> de la Liga</div></div></div></div>
+        </div></section>
+        <section class="ronda sigue"><h3>Semis</h3><div class="partidos">
+          <div class="par"><div class="celda"><div class="cruce"><div class="gris">Ganador 1° vs 8°</div><div class="gris">Ganador 4° vs 5°</div></div></div><div class="celda"><div class="cruce"><div class="gris">Ganador 2° vs 7°</div><div class="gris">Ganador 3° vs 6°</div></div></div></div>
+        </div></section>
+        <section class="ronda sigue"><h3>Final</h3><div class="partidos">
+          <div class="celda"><div class="cruce"><div class="gris">Ganador semi 1</div><div class="gris">Ganador semi 2</div></div></div>
+        </div></section>
+        <section class="ronda sigue campeon"><h3>Campeón</h3><div class="partidos">
+          <div class="celda"><div class="copa-final" style="width:100%">Campeón de Copa</div></div>
+        </div></section>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque in" id="libertadores">
+    <div class="cabeza" data-revelar><span class="pill">Título 3</span><h2>Copa Libertadores</h2></div>
+    <div class="tres" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr)">
+      <div class="panel tarjeta" data-revelar><span class="grande">8</span><h3>Participantes</h3><p>En la primera temporada la juegan los primeros 8 inscriptos.</p></div>
+      <div class="panel tarjeta" data-revelar style="--d:1"><h3>Cómo se juega</h3>
+        <ul>
+          <li>Sorteo de los cruces y se empieza a jugar directo.</li>
+          <li>Eliminación directa, ida y vuelta en cuartos y semis.</li>
+          <li>La final es a un solo partido.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque in">
+    <div class="descenso" data-revelar><span class="pill">Descenso</span><p>Los últimos 2 de la Liga quedan afuera del próximo torneo y entran 2 jugadores nuevos.</p></div>
+  </section>
+
+  <section class="bloque in">
+    <div class="cabeza" data-revelar><span class="pill">Premios</span><h2>Títulos con premio</h2></div>
+    <div class="premios" data-revelar>
+      <div><b>Liga</b><span>A definir</span></div>
+      <div><b>Copa</b><span>A definir</span></div>
+      <div><b>Copa Libertadores</b><span>A definir</span></div>
+    </div>
+  </section>
+
+  <section class="bloque in cierre" data-revelar>
+    <h2>Son solo 10 lugares</h2>
+    <p>La inscripción abre pronto. Sumate al Discord o escribinos por WhatsApp para enterarte primero.</p>
+    <div class="acciones" style="margin-top:6px">
+      <a class="btn" href="https://discord.gg/DEGWV3vEn" target="_blank" rel="noopener">Unirme al Discord</a>
+      <a class="btn ghost" href="https://wa.me/5491122602953?text=Hola!%20Quiero%20anotarme%20en%20la%20Liga%20FIFA%2026%20de%20Imperio%20Gamer" target="_blank" rel="noopener">Quiero jugar la liga</a>
+    </div>
+  </section>
 </main>
 
 <footer class="sitio-pie">
   <div class="in">
-    <p>© 2026 Imperio Gamer. Los nombres de los juegos son marcas de sus respectivos dueños.</p>
+    <p>© 2026 Imperio Gamer. Imperio Gamer no está afiliado a Electronic Arts. Los nombres de los juegos son marcas de sus respectivos dueños.</p>
   </div>
 </footer>
 </div>

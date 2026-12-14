@@ -68,7 +68,7 @@ async function api(metodo, cuerpo, consulta = "") {
 function pintar() {
   $("panel").innerHTML = fechas.map((f) => `<section class="fecha">
     <h2>Fecha ${f.numero}</h2>
-    <p>${textoDia(f.lunes)} y ${textoDia(f.martes).toLowerCase()} · ${LIGA.hora}</p>
+    <p>${textoDia(f.dia)} · ${LIGA.hora}</p>
     ${f.partidos.map((p) => {
       const r = resultados[p.id];
       return `<div class="fila${r ? " cargado" : ""}" data-p="${p.id}">
@@ -78,7 +78,7 @@ function pintar() {
         <input type="number" min="0" max="99" inputmode="numeric" aria-label="Goles de ${esc(jugador(p.visitante).nombre)}" value="${r ? r.gv : ""}">
         <span class="v">${esc(jugador(p.visitante).nombre)}</span>
         <span class="botones"><button type="button" data-accion="guardar">Guardar</button>${r ? '<button type="button" class="borrar" data-accion="borrar">Borrar</button>' : ""}</span>
-        <small class="estado">${p.dia.dia === "lunes" ? "Lunes" : "Martes"}</small>
+        <small class="estado"></small>
       </div>`;
     }).join("")}
   </section>`).join("");

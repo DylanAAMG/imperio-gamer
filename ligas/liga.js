@@ -5,9 +5,8 @@
 export const LIGA = {
   id: "fifa26-t1",
   nombre: "Liga FIFA 26",
-  inicio: "2026-12-21", // lunes de la fecha 1
+  inicio: "2026-12-22", // martes de la fecha 1; cada fecha se juega completa un martes
   hora: "20 hs",
-  partidosLunes: 3, // el resto de la fecha se juega el martes
   puntos: { ganado: 3, empatado: 1, perdido: 0 },
   clasificanCopa: 8,
   descienden: 2,
@@ -44,16 +43,14 @@ export function fixture() {
   let ronda = [...ids];
   const fechas = [];
   for (let f = 0; f < n - 1; f++) {
-    const lunes = sumarDias(LIGA.inicio, f * 7);
-    const martes = sumarDias(LIGA.inicio, f * 7 + 1);
+    const dia = sumarDias(LIGA.inicio, f * 7);
     const partidos = [];
     for (let i = 0; i < n / 2; i++) {
       let [local, visitante] = [ronda[i], ronda[n - 1 - i]];
       if (i === 0 && f % 2) [local, visitante] = [visitante, local];
-      const fecha = i < LIGA.partidosLunes ? lunes : martes;
-      partidos.push({ id: `f${f + 1}-${i + 1}`, fecha: f + 1, local, visitante, dia: fecha });
+      partidos.push({ id: `f${f + 1}-${i + 1}`, fecha: f + 1, local, visitante, dia });
     }
-    fechas.push({ numero: f + 1, lunes, martes, partidos });
+    fechas.push({ numero: f + 1, dia, partidos });
     ronda = [ronda[0], ronda[n - 1], ...ronda.slice(1, n - 1)];
   }
   return fechas;

@@ -113,8 +113,7 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
 .fechas button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--linea);background:rgba(20,14,10,.6);color:var(--piedra);font:600 15px var(--texto);cursor:pointer}
 .fechas button.jugada{color:var(--hueso)}
 .fechas button[aria-selected=true]{background:linear-gradient(180deg,var(--fuego),var(--ascua));border-color:transparent;color:#140800}
-.fecha-dias{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media (max-width:860px){.fecha-dias{grid-template-columns:1fr}}
+.fecha-dias{display:grid;gap:18px;max-width:760px}
 .dia{display:grid;gap:10px;align-content:start}
 .dia h3{font-size:24px;color:var(--piedra)}
 .partido{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--linea)}
@@ -143,9 +142,9 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
 
 <main>
   <section class="portada in">
-    <span class="pill" id="estado-liga">Temporada 1 · Arranca el lunes 21 de diciembre</span>
+    <span class="pill" id="estado-liga">Temporada 1 · Arranca el martes 22 de diciembre</span>
     <h1>Liga <span>FIFA 26</span></h1>
-    <p>Una temporada entera de FIFA 26: liga todos contra todos, playoffs y Copa Imperio Gamer. Las fechas se juegan lunes y martes desde las 20 hs.</p>
+    <p>Una temporada entera de FIFA 26: liga todos contra todos, playoffs y Copa Imperio Gamer. Las fechas se juegan los martes desde las 20 hs.</p>
     <div class="cifras">
       <span><b>10</b> jugadores</span><span><b>9</b> fechas de liga</span><span><b>3</b> títulos</span>
     </div>
@@ -169,7 +168,7 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
   </section>
 
   <section class="bloque in" id="fixture">
-    <div class="cabeza" data-revelar><span class="pill">9 fechas</span><h2>Fixture</h2><p>Todos los partidos arrancan a las 20 hs: la mitad de la fecha se juega el lunes y la otra mitad el martes.</p></div>
+    <div class="cabeza" data-revelar><span class="pill">9 fechas</span><h2>Fixture</h2><p>Una fecha por semana: los 5 partidos se juegan el martes desde las 20 hs.</p></div>
     <div class="fechas" id="fechas" role="tablist" aria-label="Fecha" data-revelar></div>
     <div id="fecha-detalle" aria-live="polite"></div>
   </section>
@@ -177,7 +176,7 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
   <section class="bloque in">
     <div class="cabeza" data-revelar><span class="pill">Lo básico</span><h2>Cómo se juega</h2></div>
     <div class="tres">
-      <div class="panel tarjeta" data-revelar><span class="grande">20 hs</span><h3>Lunes y martes</h3><p>Las fechas arrancan a las 8 de la noche, los lunes y los martes.</p></div>
+      <div class="panel tarjeta" data-revelar><span class="grande">20 hs</span><h3>Los martes</h3><p>Cada fecha se juega completa un martes, desde las 8 de la noche.</p></div>
       <div class="panel tarjeta" data-revelar style="--d:1"><span class="grande">A coordinar</span><h3>Día y hora</h3><p>El día y la hora exacta de cada partido se arreglan con los jugadores.</p></div>
       <div class="panel tarjeta" data-revelar style="--d:2"><span class="grande">3 títulos</span><h3>Premios</h3><p>Los premios de cada título están a definir.</p></div>
     </div>
@@ -302,13 +301,13 @@ function pintarFechas() {
       return `<div class="partido${r ? " jugado" : ""}"><span class="loc${gana === "l" ? " gana" : ""}">${nombre(p.local)}</span>${centro}<span class="vis${gana === "v" ? " gana" : ""}">${nombre(p.visitante)}</span></div>`;
     }).join("")}</div>`;
   };
-  $("fecha-detalle").innerHTML = `<div class="fecha-dias">${grupo(f.lunes)}${grupo(f.martes)}</div>`;
+  $("fecha-detalle").innerHTML = `<div class="fecha-dias">${grupo(f.dia)}</div>`;
 }
 
 function pintarEstado() {
   const jugados = Object.keys(resultados).length;
   const total = fechas.length * fechas[0].partidos.length;
-  if (jugados === 0) $("estado-liga").textContent = `Temporada 1 · Arranca el ${textoDia(fechas[0].lunes).toLowerCase()}`;
+  if (jugados === 0) $("estado-liga").textContent = `Temporada 1 · Arranca el ${textoDia(fechas[0].dia).toLowerCase()}`;
   else if (jugados < total) $("estado-liga").textContent = `Temporada 1 · En juego: fecha ${elegidaActual()}`;
   else $("estado-liga").textContent = "Temporada 1 · Liga terminada";
 }

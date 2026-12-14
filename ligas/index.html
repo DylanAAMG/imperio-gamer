@@ -112,6 +112,13 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
 .fechas{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
 .fechas button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--linea);background:rgba(20,14,10,.6);color:var(--piedra);font:600 15px var(--texto);cursor:pointer}
 .fechas button.jugada{color:var(--hueso)}
+.fechas button.copa{border-style:dashed;border-color:rgba(255,177,61,.45);color:var(--fuego)}
+.copa-titulo{font-weight:600;color:var(--fuego)}
+.nota{color:var(--piedra);font-size:15px}
+.calendario-copa{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.calendario-copa li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--linea)}
+.calendario-copa li:last-child{border-bottom:0}
+.calendario-copa span{color:var(--piedra)}
 .fechas button[aria-selected=true]{background:linear-gradient(180deg,var(--fuego),var(--ascua));border-color:transparent;color:#140800}
 .fecha-dias{display:grid;gap:18px;max-width:760px}
 .dia{display:grid;gap:10px;align-content:start}
@@ -168,7 +175,7 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
   </section>
 
   <section class="bloque in" id="fixture">
-    <div class="cabeza" data-revelar><span class="pill">9 fechas</span><h2>Fixture</h2><p>Una fecha por semana: los 5 partidos se juegan el martes desde las 20 hs.</p></div>
+    <div class="cabeza" data-revelar><span class="pill">9 fechas</span><h2>Fixture</h2><p>Una fecha de liga por semana: los 5 partidos se juegan el martes desde las 20 hs. La Copa Imperio Gamer se juega cada dos semanas, el miércoles siguiente a la fecha.</p></div>
     <div class="fechas" id="fechas" role="tablist" aria-label="Fecha" data-revelar></div>
     <div id="fecha-detalle" aria-live="polite"></div>
   </section>
@@ -226,6 +233,8 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
           <li>Ida y vuelta en cuartos y semis.</li>
           <li>La final es a un solo partido.</li>
         </ul>
+        <h3 style="margin-top:10px">Calendario</h3>
+        <ul class="calendario-copa" id="calendario-copa"></ul>
       </div>
     </div>
   </section>
@@ -260,11 +269,17 @@ h3{font:800 clamp(28px,3vw,34px)/1 var(--display);text-transform:uppercase}
 </div>
 <script type="module">
 import { revelar } from "/comun/sitio.js";
-import { LIGA, fixture, jugador, tabla, textoDia } from "/ligas/liga.js";
+import { COPA_IG, LIGA, fixture, jugador, rondasCopa, tabla, textoDia } from "/ligas/liga.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const fechas = fixture();
+const copa = rondasCopa();
+// Liga y Copa Imperio Gamer juntas, en orden de fecha.
+const calendario = [
+  ...fechas.map((f) => ({ clave: `l${f.numero}`, tipo: "liga", iso: f.dia.iso, f })),
+  ...copa.map((r) => ({ clave: r.id, tipo: "copa", iso: r.dia.iso, r })),
+].sort((a, b) => a.iso.localeCompare(b.iso));
 let resultados = {};
 let elegida = null;
 
@@ -285,23 +300,28 @@ function pintarTabla() {
 function pintarFechas() {
   if (elegida === null) {
     const proxima = fechas.find((f) => f.partidos.some((p) => !resultados[p.id]));
-    elegida = (proxima ?? fechas[fechas.length - 1]).numero;
+    elegida = `l${(proxima ?? fechas[fechas.length - 1]).numero}`;
   }
-  $("fechas").innerHTML = fechas.map((f) => {
-    const jugada = f.partidos.every((p) => resultados[p.id]);
-    return `<button type="button" role="tab" data-f="${f.numero}" aria-selected="${f.numero === elegida}"${jugada ? ' class="jugada"' : ""}>Fecha ${f.numero}</button>`;
+  $("fechas").innerHTML = calendario.map((c) => {
+    const sel = c.clave === elegida;
+    if (c.tipo === "copa") return `<button type="button" role="tab" data-c="${c.clave}" aria-selected="${sel}" class="copa">Copa IG · ${c.r.corto}</button>`;
+    const jugada = c.f.partidos.every((p) => resultados[p.id]);
+    return `<button type="button" role="tab" data-c="${c.clave}" aria-selected="${sel}"${jugada ? ' class="jugada"' : ""}>Fecha ${c.f.numero}</button>`;
   }).join("");
-  const f = fechas.find((x) => x.numero === elegida);
-  const grupo = (dia) => {
-    const ps = f.partidos.filter((p) => p.dia.iso === dia.iso);
-    return `<div class="dia"><h3>${textoDia(dia)} · ${LIGA.hora}</h3>${ps.map((p) => {
-      const r = resultados[p.id];
-      const centro = r ? `<b class="marc">${r.gl} <span>-</span> ${r.gv}</b>` : `<b class="marc vs">vs</b>`;
-      const gana = r && r.gl !== r.gv ? (r.gl > r.gv ? "l" : "v") : "";
-      return `<div class="partido${r ? " jugado" : ""}"><span class="loc${gana === "l" ? " gana" : ""}">${nombre(p.local)}</span>${centro}<span class="vis${gana === "v" ? " gana" : ""}">${nombre(p.visitante)}</span></div>`;
-    }).join("")}</div>`;
-  };
-  $("fecha-detalle").innerHTML = `<div class="fecha-dias">${grupo(f.dia)}</div>`;
+  const c = calendario.find((x) => x.clave === elegida);
+  if (c.tipo === "copa") {
+    const filas = Array.from({ length: c.r.partidos }, () => `<div class="partido"><span class="loc"><span class="pend">A confirmar</span></span><b class="marc vs">vs</b><span class="vis"><span class="pend">A confirmar</span></span></div>`).join("");
+    $("fecha-detalle").innerHTML = `<div class="fecha-dias"><div class="dia"><p class="copa-titulo">${COPA_IG.nombre} · ${c.r.nombre}</p><h3>${textoDia(c.r.dia)} · ${COPA_IG.hora}</h3>${filas}<p class="nota">Los rivales se conocen con el sorteo de los cruces.</p></div></div>`;
+    return;
+  }
+  const f = c.f;
+  const ps = f.partidos;
+  $("fecha-detalle").innerHTML = `<div class="fecha-dias"><div class="dia"><h3>${textoDia(f.dia)} · ${LIGA.hora}</h3>${ps.map((p) => {
+    const r = resultados[p.id];
+    const centro = r ? `<b class="marc">${r.gl} <span>-</span> ${r.gv}</b>` : `<b class="marc vs">vs</b>`;
+    const gana = r && r.gl !== r.gv ? (r.gl > r.gv ? "l" : "v") : "";
+    return `<div class="partido${r ? " jugado" : ""}"><span class="loc${gana === "l" ? " gana" : ""}">${nombre(p.local)}</span>${centro}<span class="vis${gana === "v" ? " gana" : ""}">${nombre(p.visitante)}</span></div>`;
+  }).join("")}</div></div>`;
 }
 
 function pintarEstado() {
@@ -313,11 +333,12 @@ function pintarEstado() {
 }
 const elegidaActual = () => (fechas.find((f) => f.partidos.some((p) => !resultados[p.id])) ?? fechas[fechas.length - 1]).numero;
 
+$("calendario-copa").innerHTML = copa.map((r) => `<li><b>${r.nombre}</b><span>${textoDia(r.dia)} · ${COPA_IG.hora}</span></li>`).join("");
 $("copa-ig").innerHTML = LIGA.jugadores.slice(0, 8).map((j) => `<li>${esc(j.nombre)}</li>`).join("");
 $("fechas").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-f]");
+  const b = e.target.closest("[data-c]");
   if (!b) return;
-  elegida = Number(b.dataset.f);
+  elegida = b.dataset.c;
   pintarFechas();
 });
 

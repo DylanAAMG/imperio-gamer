@@ -28,6 +28,19 @@ export const LIGA = {
 const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
+// Copa Imperio Gamer: cada dos semanas, el día después de la fecha de liga. Los cruces salen por sorteo.
+export const COPA_IG = {
+  nombre: "Copa Imperio Gamer",
+  hora: "20 hs",
+  rondas: [
+    { id: "cig-1", nombre: "Cuartos de final · ida", corto: "Cuartos ida", fecha: "2026-12-30", partidos: 4 },
+    { id: "cig-2", nombre: "Cuartos de final · vuelta", corto: "Cuartos vuelta", fecha: "2027-01-13", partidos: 4 },
+    { id: "cig-3", nombre: "Semifinales · ida", corto: "Semis ida", fecha: "2027-01-27", partidos: 2 },
+    { id: "cig-4", nombre: "Semifinales · vuelta", corto: "Semis vuelta", fecha: "2027-02-10", partidos: 2 },
+    { id: "cig-5", nombre: "Final", corto: "Final", fecha: "2027-02-24", partidos: 1 },
+  ],
+};
+
 export const jugador = (id) => LIGA.jugadores.find((j) => j.id === id);
 
 function sumarDias(iso, n) {
@@ -79,5 +92,7 @@ export function tabla(resultados) {
     .map((f) => ({ ...f, dg: f.gf - f.gc, pts: f.pg * ganado + f.pe * empatado + f.pp * perdido }))
     .sort((a, b) => b.pts - a.pts || b.dg - a.dg || b.gf - a.gf || a.orden - b.orden);
 }
+
+export const rondasCopa = () => COPA_IG.rondas.map((r) => ({ ...r, dia: sumarDias(r.fecha, 0) }));
 
 export const textoDia = (d) => `${d.dia[0].toUpperCase()}${d.dia.slice(1)} ${d.numero} de ${d.mes}`;

@@ -7,22 +7,8 @@
 
 export const RANGOS = ["Hierro", "Bronce", "Plata", "Oro", "Platino", "Diamante", "Ascendente", "Inmortal", "Radiante"];
 
-export const TORNEOS = [
-  {
-    id: "valorant-individual",
-    juego: "Valorant",
-    titulo: "Valorant",
-    tipo: "jugador",
-    cupos: null,
-    fecha: "2026-12-08",
-    dia: "Martes",
-    numero: 8,
-    mes: "diciembre",
-    formato: "Inscripción individual: los equipos los armamos nosotros",
-    cierre: "2026-12-08T20:00:00-03:00",
-    detalles: ["Martes 8 de diciembre, 20 hs.", "Te anotás solo y te asignamos un equipo de 5."],
-  },
-];
+// Para abrir un torneo nuevo, agregalo acá (ver el historial de GitHub para ejemplos con equipos o individuales).
+export const TORNEOS = [];
 
 export const buscarTorneo = (id) => TORNEOS.find((t) => t.id === id);
 export const estaAbierto = (t, ahora = new Date()) => ahora < new Date(t.cierre);

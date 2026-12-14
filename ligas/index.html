@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ligas | Imperio Gamer</title>
+<meta name="description" content="Ligas de esports de Imperio Gamer: competí con tu equipo durante toda la temporada. Próximamente.">
+<meta name="theme-color" content="#050302">
+<link rel="icon" href="/torneos/img/favicon.png">
+<meta property="og:title" content="Ligas | Imperio Gamer">
+<meta property="og:description" content="Competí con tu equipo durante toda la temporada. Próximamente.">
+<meta property="og:image" content="https://imperio-gamer.vercel.app/torneos/img/og.jpg">
+<link rel="preload" href="/torneos/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/sitio.css">
+<style>
+.ligas{max-width:1180px;margin-inline:auto;padding:clamp(48px,9vw,110px) max(16px,env(safe-area-inset-left)) clamp(40px,6vw,72px);display:grid;justify-items:center;text-align:center}
+.estado{font:600 14px/1 var(--texto);padding:8px 14px;border-radius:999px;background:rgba(255,122,20,.13);color:var(--fuego);border:1px solid rgba(255,150,70,.3)}
+.ligas h1{margin-top:20px;font:800 clamp(84px,17vw,190px)/.82 var(--display);text-transform:uppercase;background:linear-gradient(180deg,#fff3e0,var(--fuego) 50%,var(--ascua));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(255,110,20,.3))}
+.ligas>p{margin-top:18px;max-width:50ch;font-size:clamp(18px,2.2vw,21px);color:var(--piedra)}
+.acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;margin-top:clamp(40px,7vw,72px);text-align:left}
+.como .panel{padding:24px}
+.como h2{font:800 30px/1 var(--display);text-transform:uppercase}
+.como p{margin-top:8px;color:var(--piedra);font-size:16px}
+@media (max-width:760px){.como{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){
+  .ligas>*{animation:subir .8s cubic-bezier(.2,.8,.2,1) both}
+  .ligas>*:nth-child(2){animation-delay:.1s}.ligas>*:nth-child(3){animation-delay:.22s}.ligas>*:nth-child(4){animation-delay:.34s}
+  @keyframes subir{from{opacity:0;transform:translateY(22px)}}
+}
+</style>
+</head>
+<body>
+<div class="fondo" aria-hidden="true"><canvas></canvas></div>
+<div class="capa">
+<header class="menu">
+  <div class="menu-in">
+    <a class="marca" href="/" aria-label="Imperio Gamer, ir al inicio"><img src="/img/logo-icon.png" alt="" width="38" height="35"><span>Imperio Gamer</span></a>
+    <nav class="menu-links" aria-label="Secciones">
+      <a href="/coaching">Coaching</a>
+      <a href="/torneos">Torneos</a>
+      <a href="/ligas" aria-current="page">Ligas</a>
+    </nav>
+  </div>
+</header>
+
+<main class="ligas">
+  <span class="estado">Próximamente</span>
+  <h1>Ligas</h1>
+  <p>Estamos armando la primera liga de Imperio Gamer: competí con tu equipo durante toda la temporada. Sumate al Discord para enterarte primero cuando abra la inscripción.</p>
+  <div class="acciones">
+    <a class="btn" href="https://discord.gg/DEGWV3vEn" target="_blank" rel="noopener">Unirme al Discord</a>
+    <a class="btn ghost" href="https://wa.me/5491122602953?text=Hola!%20Quiero%20saber%20cuando%20abre%20la%20liga%20de%20Imperio%20Gamer" target="_blank" rel="noopener">Avisame por WhatsApp</a>
+  </div>
+  <div class="como">
+    <div class="panel" data-revelar><h2>Con tu equipo</h2><p>Te anotás con tu equipo y juegan juntos toda la temporada.</p></div>
+    <div class="panel" data-revelar style="--d:1"><h2>Varias fechas</h2><p>Partidos a lo largo de la temporada, no un solo día.</p></div>
+    <div class="panel" data-revelar style="--d:2"><h2>Tabla de posiciones</h2><p>Cada partido suma puntos hasta definir al campeón.</p></div>
+  </div>
+</main>
+
+<footer class="sitio-pie">
+  <div class="in">
+    <p>© 2026 Imperio Gamer. Los nombres de los juegos son marcas de sus respectivos dueños.</p>
+  </div>
+</footer>
+</div>
+<script type="module" src="/comun/sitio.js"></script>
+</body>
+</html>

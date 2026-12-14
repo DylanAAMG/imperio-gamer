@@ -1,4 +1,5 @@
 import { RANGOS, TORNEOS, buscarTorneo, estaAbierto } from "/torneos/datos.js";
+import { revelar } from "/comun/sitio.js";
 
 const lista = document.getElementById("torneos");
 const dialogo = document.getElementById("dialogo");
@@ -46,10 +47,24 @@ function htmlTorneo(t) {
 }
 
 function pintar() {
-  lista.innerHTML = TORNEOS.map(htmlTorneo).join("");
+  if (!TORNEOS.length) {
+    lista.innerHTML = `<div class="sin-torneos" data-revelar>
+      <h2>No hay torneos abiertos</h2>
+      <p>Estamos preparando el próximo. Sumate al Discord o seguinos en Instagram para enterarte primero cuando abra la inscripción.</p>
+      <div class="sin-torneos-acciones">
+        <a class="boton" href="https://discord.gg/DEGWV3vEn" target="_blank" rel="noopener">Unirme al Discord</a>
+        <a class="boton borde" href="https://instagram.com/dolang.gr" target="_blank" rel="noopener">Ver Instagram</a>
+      </div>
+    </div>`;
+  } else {
+    lista.innerHTML = TORNEOS.map(htmlTorneo).join("");
+    lista.querySelectorAll(".torneo").forEach((el, i) => { el.dataset.revelar = ""; el.style.setProperty("--d", i); });
+  }
+  revelar(lista);
 }
 
 async function actualizarCupos() {
+  if (!TORNEOS.length) return;
   try {
     const r = await fetch("/api/torneos", { cache: "no-store" });
     if (!r.ok) throw new Error();

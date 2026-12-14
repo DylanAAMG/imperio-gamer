@@ -4,31 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Torneos | Imperio Gamer</title>
-<meta name="description" content="Anotate al torneo de Valorant de Imperio Gamer: martes 8 de diciembre a las 20 hs. Te anotás solo y armamos los equipos.">
+<meta name="description" content="Torneos de esports de Imperio Gamer: Valorant, FIFA, Rocket League y más.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/torneos/img/favicon.png">
 <link rel="apple-touch-icon" href="/torneos/img/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:url" content="https://imperio-gamer.vercel.app/torneos">
-<meta property="og:title" content="Torneo de Valorant | Imperio Gamer">
-<meta property="og:description" content="Martes 8 de diciembre, 20 hs. Te anotás solo y armamos los equipos.">
+<meta property="og:title" content="Torneos | Imperio Gamer">
+<meta property="og:description" content="Torneos de esports de Imperio Gamer: Valorant, FIFA, Rocket League y más.">
 <meta property="og:image" content="https://imperio-gamer.vercel.app/torneos/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/torneos/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/sitio.css">
 <link rel="stylesheet" href="/torneos/estilos.css">
 </head>
 <body>
+<div class="fondo" aria-hidden="true"><canvas></canvas></div>
+<div class="capa">
+<header class="menu">
+  <div class="menu-in">
+    <a class="marca" href="/" aria-label="Imperio Gamer, ir al inicio"><img src="/img/logo-icon.png" alt="" width="38" height="35"><span>Imperio Gamer</span></a>
+    <nav class="menu-links" aria-label="Secciones">
+      <a href="/coaching">Coaching</a>
+      <a href="/torneos" aria-current="page">Torneos</a>
+      <a href="/ligas">Ligas</a>
+    </nav>
+  </div>
+</header>
 <div class="envoltura">
-  <div class="barra"><a href="/">Volver a Imperio Gamer</a></div>
   <header class="portada">
     <div>
       <h1>Torneos</h1>
       <p>Anotate y te avisamos por WhatsApp todo lo que necesitás saber del torneo.</p>
     </div>
-    <img src="/torneos/img/logo.webp" width="900" height="841" alt="Imperio Gamer">
+    <img src="/img/logo-portada.webp" width="900" height="841" alt="Imperio Gamer">
   </header>
 
   <main id="torneos"></main>
@@ -36,8 +48,9 @@
   <footer class="pie">
     <p>Todos los horarios son de Argentina.</p>
     <p>¿Tenés dudas? <a href="https://wa.me/5491122602953" target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>
-    <p>Imperio Gamer no está afiliado a Riot Games. Los nombres de los juegos son marcas de sus respectivos dueños.</p>
+    <p>Imperio Gamer no está afiliado a Riot Games, Electronic Arts ni Epic Games. Los nombres de los juegos son marcas de sus respectivos dueños.</p>
   </footer>
+</div>
 </div>
 
 <dialog id="dialogo" aria-labelledby="dialogo-titulo"></dialog>

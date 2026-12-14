@@ -124,3 +124,26 @@ tr:last-child td{border-bottom:0}
 .campo select{width:100%;min-height:48px;padding:10px 12px;background:var(--negro);border:1px solid #6b5d53;border-radius:0;color:var(--hueso);font:400 17px var(--texto)}
 .campo select:focus{outline:2px solid var(--fuego);outline-offset:0;border-color:var(--fuego)}
 .campo select[aria-invalid=true]{border-color:var(--rojo)}
+
+/* Estilo moderno del sitio (tarjetas de vidrio, bordes redondeados) */
+.portada{padding-top:clamp(28px,5vw,56px)}
+.portada h1{background:linear-gradient(180deg,#fff3e0,var(--fuego) 55%,var(--ascua));-webkit-background-clip:text;background-clip:text;color:transparent}
+.portada img{filter:drop-shadow(0 0 50px rgba(255,110,20,.35))}
+#torneos{display:grid;gap:18px;padding-bottom:12px}
+.torneo,.torneo:last-child{padding:clamp(22px,3.5vw,40px);border:1px solid rgba(255,150,70,.18);border-radius:18px;background:linear-gradient(160deg,rgba(40,26,18,.82),rgba(14,10,8,.88));box-shadow:0 22px 50px -28px rgba(0,0,0,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .35s,box-shadow .35s}
+.torneo:hover{border-color:rgba(255,160,70,.5);box-shadow:0 30px 70px -30px rgba(255,100,20,.45)}
+.boton{border-radius:12px;clip-path:none;box-shadow:0 10px 28px -10px rgba(255,122,20,.75);transition:transform .25s,box-shadow .25s,filter .25s}
+.boton:hover{transform:translateY(-2px);filter:none;box-shadow:0 14px 34px -8px rgba(255,140,40,.95)}
+.boton[disabled]{box-shadow:none;transform:none}
+.boton.borde{background:rgba(255,255,255,.04);color:var(--hueso);border:1px solid rgba(255,160,70,.55);box-shadow:none}
+.cupos li{border-radius:4px}
+dialog{border:1px solid rgba(255,160,70,.45);border-top:4px solid var(--ascua);border-radius:18px;background:linear-gradient(160deg,#21150e,#110b07)}
+@media (max-width:760px){dialog{border-radius:0}}
+.campo input,.campo select{border-radius:10px}
+.sin-torneos{display:grid;justify-items:center;gap:14px;text-align:center;padding:clamp(32px,6vw,64px) clamp(20px,4vw,48px);border:1px dashed rgba(255,150,70,.4);border-radius:18px;background:rgba(20,14,10,.6)}
+.sin-torneos h2{font:800 clamp(40px,6vw,64px)/.95 var(--display);text-transform:uppercase}
+.sin-torneos p{max-width:52ch;color:var(--piedra)}
+.sin-torneos-acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}
+.sin-torneos .boton{font-size:22px}
+.pie a{color:var(--fuego)}
+@media (prefers-reduced-motion:reduce){.boton{transition:none}.boton:hover{transform:none}}

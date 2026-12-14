@@ -45,6 +45,10 @@ async function pedir(metodo, consulta = "") {
 }
 
 function pintar(cupos) {
+  if (!TORNEOS.length) {
+    $("contenido").innerHTML = `<p class="vacio">No hay torneos cargados. Las inscripciones de torneos anteriores quedan guardadas en la base.</p>`;
+    return;
+  }
   $("contenido").innerHTML = TORNEOS.map((t) => {
     const propias = filas.filter((f) => f.torneo_id === t.id);
     const equipo = t.tipo === "equipo";

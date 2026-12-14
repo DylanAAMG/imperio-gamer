@@ -18,7 +18,7 @@ export const LIGA = {
     { id: "j4", nombre: "Lucho" },
     { id: "j5", nombre: "Yahiko_173" },
     { id: "j6", nombre: "FaNaRiusC7" },
-    { id: "j7", nombre: "LamineYamalForWin" },
+    { id: "j7", nombre: "LamineYamalForWin", alFinal: true }, // su partido va siempre entre los 2 últimos de la fecha
     { id: "j8", nombre: "Mateo Mayoral" },
     { id: "j9", nombre: "|DGN|" },
     { id: "j10", nombre: "A confirmar", pendiente: true },
@@ -28,16 +28,16 @@ export const LIGA = {
 const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
-// Copa Imperio Gamer: cada dos semanas, el día después de la fecha de liga. Los cruces salen por sorteo.
+// Copa Imperio Gamer: cada dos semanas los jueves (la ida de cuartos, el miércoles 30/12). Los cruces salen por sorteo.
 export const COPA_IG = {
   nombre: "Copa Imperio Gamer",
   hora: "20 hs",
   rondas: [
     { id: "cig-1", nombre: "Cuartos de final · ida", corto: "Cuartos ida", fecha: "2026-12-30", partidos: 4 },
-    { id: "cig-2", nombre: "Cuartos de final · vuelta", corto: "Cuartos vuelta", fecha: "2027-01-13", partidos: 4 },
-    { id: "cig-3", nombre: "Semifinales · ida", corto: "Semis ida", fecha: "2027-01-27", partidos: 2 },
-    { id: "cig-4", nombre: "Semifinales · vuelta", corto: "Semis vuelta", fecha: "2027-02-10", partidos: 2 },
-    { id: "cig-5", nombre: "Final", corto: "Final", fecha: "2027-02-24", partidos: 1 },
+    { id: "cig-2", nombre: "Cuartos de final · vuelta", corto: "Cuartos vuelta", fecha: "2027-01-14", partidos: 4 },
+    { id: "cig-3", nombre: "Semifinales · ida", corto: "Semis ida", fecha: "2027-01-28", partidos: 2 },
+    { id: "cig-4", nombre: "Semifinales · vuelta", corto: "Semis vuelta", fecha: "2027-02-11", partidos: 2 },
+    { id: "cig-5", nombre: "Final", corto: "Final", fecha: "2027-02-25", partidos: 1 },
   ],
 };
 
@@ -63,6 +63,10 @@ export function fixture() {
       if (i === 0 && f % 2) [local, visitante] = [visitante, local];
       partidos.push({ id: `f${f + 1}-${i + 1}`, fecha: f + 1, local, visitante, dia });
     }
+    // Orden de los partidos en la noche: el de quien tiene `alFinal` va entre los 2 últimos.
+    // Solo cambia el orden que se muestra; el id de cada partido (y su resultado) no cambia.
+    const tarde = partidos.findIndex((p) => jugador(p.local).alFinal || jugador(p.visitante).alFinal);
+    if (tarde > -1 && tarde < partidos.length - 2) partidos.push(...partidos.splice(tarde, 1));
     fechas.push({ numero: f + 1, dia, partidos });
     ronda = [ronda[0], ronda[n - 1], ...ronda.slice(1, n - 1)];
   }

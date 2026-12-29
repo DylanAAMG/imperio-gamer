@@ -21,7 +21,7 @@ export const LIGA = {
     { id: "j7", nombre: "LamineYamalForWin", alFinal: true }, // su partido va siempre entre los 2 últimos de la fecha
     { id: "j8", nombre: "Mateo Mayoral" },
     { id: "j9", nombre: "|DGN|" },
-    { id: "j10", nombre: "A confirmar", pendiente: true },
+    { id: "j10", nombre: "Dolang" },
   ],
 };
 

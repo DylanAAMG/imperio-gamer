@@ -29,6 +29,17 @@ const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
 // Copa Imperio Gamer: cada dos semanas los jueves (la ida de cuartos, el miércoles 30/12). Los cruces salen por sorteo.
+// Resultados cargados desde el código (gl = goles del local, gv = del visitante).
+// Si se carga o corrige un resultado desde /ligas/admin, el del panel tiene prioridad.
+export const RESULTADOS_CARGADOS = {
+  // Fecha 1 · martes 22/12
+  "f1-1": { gl: 1, gv: 1 }, // Tanont_dlt02 1-1 Dolang
+  "f1-2": { gl: 1, gv: 8 }, // Cratos-Gamer360 1-8 |DGN|
+  "f1-3": { gl: 4, gv: 2 }, // albertinsky 4-2 Mateo Mayoral
+  "f1-4": { gl: 7, gv: 5 }, // Lucho 7-5 LamineYamalForWin
+  "f1-5": { gl: 8, gv: 2 }, // Yahiko_173 8-2 FaNaRiusC7
+};
+
 export const COPA_IG = {
   nombre: "Copa Imperio Gamer",
   hora: "20 hs",

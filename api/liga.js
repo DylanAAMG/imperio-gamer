@@ -1,4 +1,4 @@
-import { LIGA, partidoPorId } from "../ligas/liga.js";
+import { LIGA, RESULTADOS_CARGADOS, partidoPorId } from "../ligas/liga.js";
 import { autorizado, esperaPorClaveIncorrecta } from "./_lib/auth.js";
 import { borrarResultado, guardarResultado, leerResultados } from "./_lib/db.js";
 import { leerJson, responder, responderErrorDeBase } from "./_lib/http.js";
@@ -7,7 +7,7 @@ const gol = (v) => (Number.isInteger(v) && v >= 0 && v <= 99 ? v : null);
 
 export default async function handler(req, res) {
   try {
-    if (req.method === "GET") return responder(res, 200, { resultados: await leerResultados(LIGA.id) });
+    if (req.method === "GET") return responder(res, 200, { resultados: { ...RESULTADOS_CARGADOS, ...(await leerResultados(LIGA.id)) } });
     if (req.method !== "PUT" && req.method !== "DELETE") return responder(res, 405, { error: "Método no permitido" });
 
     if (!autorizado(req)) {

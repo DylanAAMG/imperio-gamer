@@ -38,6 +38,12 @@ export const RESULTADOS_CARGADOS = {
   "f1-3": { gl: 4, gv: 2 }, // albertinsky 4-2 Mateo Mayoral
   "f1-4": { gl: 7, gv: 5 }, // Lucho 7-5 LamineYamalForWin
   "f1-5": { gl: 8, gv: 2 }, // Yahiko_173 8-2 FaNaRiusC7
+  // Fecha 2 · martes 29/12
+  "f2-1": { gl: 3, gv: 3 }, // |DGN| 3-3 Tanont_dlt02
+  "f2-2": { gl: 6, gv: 0 }, // Dolang 6-0 Mateo Mayoral
+  "f2-4": { gl: 3, gv: 2 }, // albertinsky 3-2 FaNaRiusC7
+  "f2-5": { gl: 2, gv: 4 }, // Lucho 2-4 Yahiko_173
+  "f2-3": { gl: 4, gv: 11 }, // Cratos-Gamer360 4-11 LamineYamalForWin
 };
 
 export const COPA_IG = {
